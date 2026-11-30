@@ -1,79 +1,39 @@
 {
   "name": "@dabeng/react-orgchart",
-  "version": "1.0.3",
-  "main": "./dist/ChartContainer.js",
-  "files": [
-    "dist",
-    "README.md"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/dabeng/react-orgchart.git"
-  },
-  "keywords": [
-    "react",
-    "component",
-    "organization",
-    "chart",
-    "orgchart",
-    "tree",
-    "tree-like",
-    "tree-view"
-  ],
-  "author": "dabeng <dabeng413@gmail.com>",
+  "version": "2.0.0",
+  "description": "A React organization chart for trees, flat records and grouped families",
+  "type": "module",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/dabeng/react-orgchart/issues"
+  "author": "dabeng <dabeng413@gmail.com>",
+  "repository": "github:dabeng/react-orgchart",
+  "engines": { "node": ">=24" },
+  "files": ["dist", "README.md", "LICENSE", "src/LICENSE"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./style.css": "./dist/style.css"
   },
-  "homepage": "https://github.com/dabeng/react-orgchart#readme",
-  "babel": {
-    "presets": [
-      "@babel/preset-env",
-      "@babel/preset-react"
-    ],
-    "plugins": [
-      "@babel/plugin-proposal-class-properties"
-    ]
-  },
-  "dependencies": {
-    "html2canvas": "^1.0.0-rc.5",
-    "json-digger": "^1.1.5",
-    "jspdf": "^2.5.1",
-    "rxjs": "^6.5.4"
-  },
-  "devDependencies": {
-    "@babel/cli": "^7.19.3",
-    "@babel/preset-react": "^7.8.0",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-router-dom": "^5.1.2",
-    "react-scripts": "5.0.1",
-    "uuid": "^7.0.2"
-  },
-  "peerDependencies": {
-    "react": ">=16.12.0",
-    "react-dom": ">=16.12.0"
-  },
+  "sideEffects": ["**/*.css"],
+  "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "publish:npm": "rm -rf dist && mkdir dist &&  babel src/components -d dist --copy-files"
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build --mode library && tsc -p tsconfig.build.json",
+    "build:demo": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test test/unit/*.test.mjs",
+    "test:integration": "vitest run",
+    "test:e2e": "playwright test",
+    "test:compat": "node tools/compat.mjs",
+    "test": "npm run test:unit && npm run test:integration && npm run test:e2e && npm run test:compat",
+    "prepack": "npm run build"
   },
-  "eslintConfig": {
-    "extends": "react-app"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": { "html2canvas": "^1.4.1", "jspdf": "^4.2.1" },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1", "@testing-library/react": "^16.3.3", "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3", "@types/react-dom": "^19.3.0", "@vitejs/plugin-react": "^6.3.0",
+    "cypress": "16.2.0", "jsdom": "^31.0.1", "ol": "^10.11.0", "react": "^19.3.1", "react-dom": "^19.3.1",
+    "typescript": "^7.0.2", "vite": "^8.4.0", "vitest": "^5.1.2"
   }
 }

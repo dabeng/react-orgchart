@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <title>OrgChart UL Datasource Demo</title>
+  <link rel="icon" href="/demo/img/logo.png">
+  
+  <link rel="stylesheet" href="/demo/css/style.css">
+  <style type="text/css">
+    #ul-data { display: inline-block; width: 40%; vertical-align: top; }
+    #chart-container { display: inline-block; width: 50%; }
+    #ul-data li { font-size: 1.5rem; }
+  </style>
+<meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body>
+  <section class="demo-notes">
+    <h1>UL Datasource Demo</h1>
+    <p>This demo renders the chart from nested UL markup so you can compare the source list and generated chart side by side.</p>
+  </section>
+  <ul id="ul-data">
+    <li>Lao Lao
+      <ul>
+        <li>Bo Miao</li>
+        <li>Su Miao
+          <ul>
+            <li>Tie Hua</li>
+            <li>Hei Hei
+              <ul>
+                <li>Pang Pang</li>
+                <li>Xiang Xiang</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <div id="chart-container"></div>
+  
+  <script type="module">
+import { mountChart } from './mount';
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const oc = mountChart({
+      chartContainer: '#chart-container',
+        'data' : document.getElementById('ul-data')
+      });
+
+    });
+  </script>
+  
+</body></html>

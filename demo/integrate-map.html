@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <title>OrgChart Map Integration Demo</title>
+  <link rel="icon" href="/demo/img/logo.png">
+  
+  <link rel="stylesheet" href="/demo/css/style.css">
+  <style type="text/css">
+    #map {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    #chart-container {
+      position: relative;
+      height: auto;
+      max-height: 330px;
+      z-index: 1;
+      border-color: rgba(217, 83, 79, 0.9);
+    }
+
+    .demo-notes {
+      position: relative;
+      z-index: 1;
+      max-width: 420px;
+    }
+
+    .orgchart {
+      background: rgba(255,255,255,0.75); 
+    }
+  </style>
+<meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body id="pageBody">
+  <section class="demo-notes">
+    <h1>Map Integration Demo</h1>
+    <p>This demo overlays the org chart on a map and recenters the map view when users click a node with geographic coordinates.</p>
+  </section>
+  <div id="map"></div>
+  <div id="chart-container"></div>
+
+  
+  <script type="module">
+import { mountChart } from './mount';
+import Map from 'ol/Map.js';
+import View from 'ol/View.js';
+import TileLayer from 'ol/layer/Tile.js';
+import XYZ from 'ol/source/XYZ.js';
+import { fromLonLat } from 'ol/proj.js';
+import 'ol/ol.css';
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+    const map = new Map({
+      layers: [
+        new TileLayer({
+          source: new XYZ({
+            attributions: '© OpenStreetMap contributors © CARTO',
+            crossOrigin: 'anonymous',
+            url: 'https://{a-d}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png'
+          }),
+          preload: 4
+        })
+      ],
+      target: 'map',
+      view: new View({
+        center: fromLonLat([-87.6297980, 41.8781140]),
+        zoom: 10
+      })
+    });
+
+    const datasource = {
+      'name': 'Lao Lao',
+      'title': 'President Office',
+      'position': [-87.6297980, 41.8781140],
+      'children': [
+        { 'name': 'Bo Miao', 'title': 'Administration  Dept.', 'position': [-83.0457540, 42.3314270]},
+        { 'name': 'Su Miao', 'title': 'R & D Dept.', 'position': [-81.6943610, 41.4993200]},
+        { 'name': 'Yu Jie', 'title': 'Product Dept.', 'position': [-71.0588800, 42.3600820]},
+        { 'name': 'Yu Li', 'title': 'Legal Dept.', 'position': [-74.0059410, 40.7127840]},
+        { 'name': 'Hong Miao', 'title': 'Finance Dept.', 'position': [-80.8431270, 35.2270870]},
+        { 'name': 'Yu Wei', 'title': 'Security Dept.', 'position': [-81.6556510, 30.3321840]},
+        { 'name': 'Chun Miao', 'title': 'HR Dept. ', 'position': [-81.3792360, 28.5383350]},
+        { 'name': 'Yu Tie', 'title': 'Marketing Dept.', 'position': [-80.1917900, 25.7616800] }
+      ]
+    };
+
+    const oc = mountChart({
+      chartContainer: '#chart-container',
+      'data' : datasource,
+      'nodeContent': 'title',
+      'createNode': function(node, data) {
+        node.addEventListener('click', () => {
+          const view = map.getView();
+          view.cancelAnimations();
+          view.animate({ center: fromLonLat(data.position), duration: 2000 });
+          const zoom = view.getZoom();
+          view.animate({ zoom: zoom - 2, duration: 1000 }, { zoom, duration: 1000 });
+        });
+      }
+    });
+
+  });
+  </script>
+  
+</body></html>

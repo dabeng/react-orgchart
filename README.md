@@ -1,203 +1,80 @@
-![OrgChart](http://dabeng.github.io/OrgChart/img/heading.svg)
+# React OrgChart
 
-# [jQuery Version](https://github.com/dabeng/OrgChart)
-# [ES6 Version](http://github.com/dabeng/OrgChart.js)
-# [Web Components Version](http://github.com/dabeng/OrgChart-Webcomponents)
-# [Vue.js Version](https://github.com/dabeng/vue-orgchart)
-# [Angular Version](https://github.com/dabeng/ng-orgchart)
+A React 19 organization chart based on the layout and interaction contracts of OrgChart 8. React renders the hierarchy, including compact branches and grouped families. The package does not depend on `orgchart`, jQuery or RxJS. React and React DOM are peers; the PNG and PDF renderers load on demand.
 
-## Features
-- expand/collapse nodes
-- Allows user to change orgchart structure by drag/drop nodes
-- Allows user to edit orgchart
-- Supports exporting chart as a picture or pdf document
-- Supports pan and zoom
-- Allows user to customize the internal structure for every node
+```tsx
+import { useRef } from 'react';
+import OrgChart, { type ChartHandle } from '@dabeng/react-orgchart';
+import '@dabeng/react-orgchart/style.css';
 
-## Props
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>chartClass</td>
-      <td>string</td>
-      <td></td>
-      <td>A css class to apply to the chart DOM node.</td>
-    </tr>
-    <tr>
-      <td>containerClass</td>
-      <td>string</td>
-      <td></td>
-      <td>Add an optional extra class name to .orgchart-container It could end up looking like class="orgchart-container xxx yyy".</td>
-    </tr>
-    <tr>
-      <td>collapsible</td>
-      <td>boolean</td>
-      <td>true</td>
-      <td>Allows expanding/collapsing the nodes.</td>
-    </tr>
-    <tr>
-      <td>datasource</td>
-      <td>object</td>
-      <td></td>
-      <td>datasource usded to build out structure of orgchart.</td>
-    </tr>
-    <tr>
-      <td>draggable</td>
-      <td>boolean</td>
-      <td>false</td>
-      <td>Allows dragging/dropping the nodes to the hierarchy of chart.</td>
-    </tr>
-    <tr>
-      <td>multipleSelect</td>
-      <td>boolean</td>
-      <td>false</td>
-      <td>If true, user can select multiple nodes by mouse clicking.</td>
-    </tr>
-    <tr>
-      <td>NodeTemplate</td>
-      <td>elementType</td>
-      <td></td>
-      <td>A Component that provides the node content Markup. This is a useful prop when you want to use your own styles and markup to create a custom orgchart node.</td>
-    </tr>
-    <tr>
-      <td>onClickChart</td>
-      <td>function</td>
-      <td></td>
-      <td>A callback fired when the orgchart is clicking.</td>
-    </tr>
-    <tr>
-      <td>onClickNode</td>
-      <td>function</td>
-      <td></td>
-      <td>A callback fired when the node is clicking.</td>
-    </tr>
-    <tr>
-      <td>pan</td>
-      <td>boolean</td>
-      <td>false</td>
-      <td>If true, the chart can be panned.</td>
-    </tr>
-    <tr>
-      <td>zoom</td>
-      <td>boolean</td>
-      <td>false</td>
-      <td>If true, the chart can be zoomed.</td>
-    </tr>
-    <tr>
-      <td>zoominLimit</td>
-      <td>number</td>
-      <td>7</td>
-      <td>User can zoom the chart at different scales(0.5~7).</td>
-    </tr>
-    <tr>
-      <td>zoomoutLimit</td>
-      <td>number</td>
-      <td>0.5</td>
-      <td>User can zoom the chart at different scales(0.5~7).</td>
-    </tr>
-  </tbody>
-</table>
+const team = { id: 'manager', name: 'Lao Lao', title: 'Director', children: [
+  { id: 'engineering', name: 'Su Miao', title: 'Engineering' }
+] };
 
-## Methods
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>expandAllNodes</td>
-      <td>User can use this method to expand all the nodes. Sample code: orgchartRef.current.expandAllNodes()</td>
-    </tr>
-    <tr>
-      <td>exportTo</td>
-      <td>User can use this method to export orgchart to png org pdf file. Sample code: orgchartRef.current.exportTo(filename, fileextension)</td>
-    </tr>
-  </tbody>
-</table>
-
-## Install
-```
-npm install @dabeng/react-orgchart
+export function Directory() {
+  const chart = useRef<ChartHandle>(null);
+  return <>
+    <OrgChart ref={chart} data={team} nodeContent="title" pan zoom minimap />
+    <button onClick={() => console.log(chart.current?.getFlatDatasource())}>Get records</button>
+  </>;
+}
 ```
 
-## [Demo](https://codesandbox.io/s/react-orgchart-demo-o3nf6)
+## Data and rendering
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+`data` accepts a nested object, unordered flat `parent_id` rows, grouped family arrays, or an HTML `<ul>`. Flat rows require one root, unique IDs and existing parents. Numeric zero is valid; string and numeric forms of an ID match. Empty rows render an empty chart. Nested records and child arrays are copied: editing one chart does not change the supplied tree or another chart. Keep the data reference stable to retain edits. Replacing `data` explicitly starts a new tree.
 
-## Available Scripts
+The root is level 1. `visibleLevel={false}` initially shows one level, `true` uses the default (999), and `0` hides the initial nodes. `collapsed` hides a node's child layer. `hybrid` and `verticalLevel` take precedence over `compact`. Family members share a household, but each subtree belongs to its individual parent. `getHierarchy()` preserves groups, while `getFlatDatasource()` returns `parent_id` and generated `family_id` fields.
 
-In the project directory, you can run:
+Default title and content fields render as text. Prefer JSX for templates, e.g. `nodeTemplate={person => <strong>{String(person.name)}</strong>}`. For source compatibility, a **string returned by `nodeTemplate` is trusted HTML**, not escaped text. Never construct it from unsanitized user input. `createNode(element, data)` runs on mount before hover controls are created. `initCompleted(chart)` runs after mounting. Hover exposes controls; focus alone does not. Controls accept Enter and Space, and selection survives pointer leave.
 
-### `npm start`
+## Options
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+| Area | Props |
+| --- | --- |
+| Data and template | `data`, `nodeId` (default `id`), `nodeTitle` (`name`), `nodeContent`, `nodeTemplate`, `createNode`, `initCompleted`, `icons` |
+| Layout | `direction` (`t2b`, `b2t`, `l2r`, `r2l`), `visibleLevel`, `verticalLevel`, `compact` (boolean or predicate), `chartClass`, `toggleSiblingsResp` |
+| Navigation | `pan`, `zoom`, `minimap`, `zoominLimit` (7), `zoomoutLimit` (0.5) |
+| Editing | `draggable`, `drag` (alias; `draggable` wins), `dropCriteria(dragged, oldParent, target)` |
+| Export | `exportButton`, `exportButtonName` (`Export`), `exportFilename` (`OrgChart`), `exportFileextension` (`png` or `pdf`), `exportScale` (2) |
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+Use `className` and `style` on the React component for the **container**; `chartClass` applies to the **chart**. Override `--oc-line-color`, `--oc-hover-color`, `--oc-control-color`, `--oc-control-hover-color`, `--oc-node-width`, `--oc-row-height` and `--oc-duration` on `.orgchart` to customize the blue theme. The stylesheet respects reduced motion.
 
-### `npm test`
+## Ref API
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+`chart` and `chartContainer` expose native elements. Use elements belonging to this chart as method arguments. Reacquire elements after `init`, structural configuration changes, or moving a node to a different parent.
 
-### `npm run build`
+| Area | Methods |
+| --- | --- |
+| Lifecycle | `init(partialOptions?)`, `setOptions(partialOptions)` or `setOptions(name, value)`, `destroy()`; each returns the handle |
+| Query | `getHierarchy(includeNodeData?)`, `getFlatDatasource()`, `getNodeState(node, relation?)`, `getRelatedNodes(node, relation)`, `getParent(node)`, `getChildren(node)`, `getSiblings(node)` |
+| Edit | `addAncestors(data, parentId)`, `addDescendants(data, parent)`, `addParent(node, data)`, `addChildren(node, data)`, `addSiblings(node, data)`, `removeNodes(node)` |
+| Visibility | `hideParent(node)`, `showParent(node)`, `hideChildren(node)`, `showChildren(node)`, `hideSiblings(node, side?)`, `showSiblings(node, side?)` |
+| Viewport | `setChartScale(chart, multiplier, anchor?)`, `attachMinimap()`, `detachMinimap()`, `updateMinimap(forceRefresh?)` |
+| Export | `export(filename?, extension?)`, `exportPNG(canvas, filename)`, `exportPDF(canvas, filename, scale?)` |
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Relations are `parent`, `children` or `siblings`; `getNodeState` returns `{ exist, visible }`. Related elements are native nodes (or `null` for a missing parent) and arrays for children/siblings. Exporting hierarchy without IDs returns the original diagnostic string. `export()` returns a promise for the canvas, or `false` when busy/unavailable. Failure dispatches `export-error.orgchart` and rejects; `exportPDF` also returns a promise because jsPDF is loaded on demand. Listen on `chart` for native `init.orgchart`, `show-*.orgchart`, `hide-*.orgchart` and cancellable `nodedrop.orgchart` events. React unmount releases listeners, observers and pending transitions automatically.
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+## Developing
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Use Node 24 or later. No adjacent reference checkout is needed.
 
-### `npm run eject`
+```sh
+npm ci
+npm start
+npm run build          # publishable ESM, CSS and TypeScript declarations in dist/
+npm run build:demo     # production site in build/
+npm run typecheck
+npm run test:unit
+npm run test:integration
+npx playwright install chromium
+npm run test:e2e       # Playwright: 46 demos and the React entry at 1200px and 390px
+npm run test:compat    # upstream Cypress behavior specs against the React implementation
+npm test               # all four suites
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+The homepage is a JSX example. `/demo/index.html` lists the 46 English reference examples, including editing, on-demand requests, maps, export and the 10,000-node chart. Both browser suites start their own Vite server. Cypress uses installed Chrome by default; set `CYPRESS_BROWSER` to another installed Cypress browser if necessary. Map tiles require a network connection; graph rendering and local portraits do not.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Migrating from 1.x
 
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+This is a new major version. Import the package root and the stylesheet instead of the old Babel `dist/ChartContainer` path. Replace `datasource` with `data`, `containerClass` with `className`, and `NodeTemplate` with `nodeTemplate={data => <YourNode nodeData={data} />}`. Use React event handlers on your template or `createNode` for application-specific selection. The old RxJS selection service and React 16/CRA demo application are not part of this package.

@@ -1,0 +1,16 @@
+@import '../css/orgchart.css' layer(orgchart);
+
+@layer orgchart {
+.oc-container { position: relative; overflow: auto; text-align: center; }
+.orgchart {
+  --oc-line-color: #087ea4;
+  --oc-hover-color: rgb(97 218 251 / 30%);
+  --oc-control-color: #1687a7;
+  --oc-control-hover-color: #005b79;
+  background-image: linear-gradient(to right, rgb(8 126 164 / 10%) 1px, transparent 1px), linear-gradient(to bottom, rgb(8 126 164 / 10%) 1px, transparent 1px);
+  text-align: center;
+}
+.orgchart .node .edge::before { border-color: var(--oc-control-color); }
+.orgchart .node .edge:hover::before { border-color: var(--oc-control-hover-color); }
+.orgchart .node:focus-visible, .orgchart [role=button]:focus-visible { outline: 2px solid #005b79; }
+}

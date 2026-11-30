@@ -1,0 +1,26 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "OrgChart: test",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "OrgChart: upstream compatibility",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"test:compat"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

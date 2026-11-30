@@ -1,0 +1,7 @@
+.workbench { font: 16px/1.5 'Segoe UI', sans-serif; color: #172f38; }
+.workbench header, .workbench section { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid #d6e0e3; }
+.workbench header { background: #f0f9fc; }
+.workbench h1 { font-size: 24px; margin: 0; }
+.workbench a { margin-left: auto; color: #006c91; }
+.workbench select { padding: 4px; font: inherit; }
+.workbench .oc-container { height: min(74vh, 740px); padding: 20px; }
