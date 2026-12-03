@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <title>OrgChart Edit Chart Demo</title>
+  <link rel="icon" href="/react-orgchart/demo/img/logo.png">
+  
+  <link rel="stylesheet" href="/react-orgchart/demo/css/style.css">
+  <style type="text/css">#chart-container{height:500px}.orgchart.edit-state .edge{display:none}.orgchart .node .title{height:30px;line-height:30px}#edit-panel{border:1px solid #aaa;margin:.5rem;padding:.5rem}#edit-panel .btn-inputs{vertical-align:sub;width:2rem;padding:0;font-size:1.5rem}#edit-panel.edit-parent-node .btn-inputs,#edit-panel.edit-state>:not(#chart-state-panel){display:none}#edit-panel label{font-weight:700}#edit-panel.edit-parent-node .selected-node-group{display:none}#chart-state-panel,#selected-node,#btn-remove-input{margin-right:1rem}#edit-panel button,#edit-panel input{padding:.5rem 1rem;font-size:1rem}#edit-panel.edit-parent-node button:not(#btn-add-nodes){display:none}#new-nodelist{vertical-align:text-top;margin-top:-.5rem;padding:0;list-style:none;display:inline-block}#new-nodelist>*{padding-bottom:4px}.radio-panel input[type=radio]{vertical-align:text-bottom;width:1.25rem;height:1.25rem}#btn-add-nodes{margin-left:20px}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">  <script type="module" crossorigin src="/react-orgchart/assets/edit-chart-gfi_9BT2.js"></script>
+  <link rel="modulepreload" crossorigin href="/react-orgchart/assets/ChartView-BdQkqgEN.js">
+  <link rel="modulepreload" crossorigin href="/react-orgchart/assets/mount-BcNc6B-0.js">
+  <link rel="stylesheet" crossorigin href="/react-orgchart/assets/ChartView-DkO4J7o6.css">
+</head>
+<body>
+  <section class="demo-notes">
+    <h1>Edit Chart Demo</h1>
+    <p>This demo uses the edit panel to add parent, child, and sibling nodes, delete nodes, and reset the chart state.</p>
+  </section>
+  <div id="chart-container"></div>
+  <div id="edit-panel">
+    <span id="chart-state-panel" class="radio-panel">
+      <input type="radio" name="chart-state" id="rd-view" value="view"><label for="rd-view">View</label>
+      <input type="radio" name="chart-state" id="rd-edit" value="edit" checked="true"><label for="rd-edit">Edit</label>
+    </span>
+    <label class="selected-node-group">selected node:</label>
+    <input type="text" id="selected-node" class="selected-node-group">
+    <label>new node:</label>
+    <ul id="new-nodelist">
+      <li><input type="text" class="new-node"></li>
+    </ul>
+    <button class="btn-inputs" id="btn-add-input">+</button>
+    <button class="btn-inputs" id="btn-remove-input">-</button>
+    <span id="node-type-panel" class="radio-panel">
+      <input type="radio" name="node-type" id="rd-parent" value="parent"><label for="rd-parent">Parent(root)</label>
+      <input type="radio" name="node-type" id="rd-child" value="children"><label for="rd-child">Child</label>
+      <input type="radio" name="node-type" id="rd-sibling" value="siblings"><label for="rd-sibling">Sibling</label>
+    </span>
+    <button type="button" id="btn-add-nodes">Add</button>
+    <button type="button" id="btn-delete-nodes">Delete</button>
+    <button type="button" id="btn-reset">Reset</button>
+  </div>
+  
+  
+  
+</body></html>

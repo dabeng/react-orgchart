@@ -1,0 +1,1 @@
+import"./ChartView-BdQkqgEN.js";import{t as e}from"./mount-BcNc6B-0.js";document.addEventListener(`DOMContentLoaded`,()=>{e({chartContainer:`#chart-container`,data:document.getElementById(`ul-data`)})});

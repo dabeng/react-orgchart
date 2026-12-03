@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <title>OrgChart Related Nodes Demo</title>
+  <link rel="icon" href="/react-orgchart/demo/img/logo.png">
+  
+  <link rel="stylesheet" href="/react-orgchart/demo/css/style.css">
+  <style type="text/css">#chart-container{height:620px}.orgchart{background:#fff}.orgchart .node.highlight-parent .title,.chart-legend__item__color.highlight-parent{background-color:#00f}.orgchart .node.highlight-parent .content{border:1px solid #00f}.orgchart .node.highlight-siblings .title,.chart-legend__item__color.highlight-siblings{background-color:green}.orgchart .node.highlight-siblings .content{border:1px solid green}.orgchart .node.highlight-children .title,.chart-legend__item__color.highlight-children{background-color:#aeaeae}.orgchart .node.highlight-children .content{border:1px solid #aeaeae}#chart-legend{border:2px dashed #aaa;width:300px;margin:10px auto 0;padding:10px}#chart-legend__title{margin-bottom:10px;font-weight:700}.chart-legend__item{margin-bottom:5px;padding:5px 10px}.chart-legend__item__color,.chart-legend__item__title{vertical-align:middle;line-height:20px}.chart-legend__item__color{border-radius:20px;width:20px;height:20px}.chart-legend__item div{display:inline-block}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">  <script type="module" crossorigin src="/react-orgchart/assets/get-related-nodes-ghY1iUtm.js"></script>
+  <link rel="modulepreload" crossorigin href="/react-orgchart/assets/ChartView-BdQkqgEN.js">
+  <link rel="modulepreload" crossorigin href="/react-orgchart/assets/mount-BcNc6B-0.js">
+  <link rel="stylesheet" crossorigin href="/react-orgchart/assets/ChartView-DkO4J7o6.css">
+</head>
+<body>
+  <section class="demo-notes">
+    <h1>Related Nodes Demo</h1>
+    <p>This demo highlights the selected node's parents, siblings, and children and explains the meaning of each color in the legend.</p>
+  </section>
+  <div id="chart-legend">
+    <div id="chart-legend__title">Legend</div>
+    <div class="chart-legend__item">
+      <div class="chart-legend__item__color highlight-parent"></div>
+      <div class="chart-legend__item__title">Parent</div>
+    </div>
+    <div class="chart-legend__item">
+      <div class="chart-legend__item__color highlight-children"></div>
+      <div class="chart-legend__item__title">Children</div>
+    </div>
+    <div class="chart-legend__item">
+      <div class="chart-legend__item__color highlight-siblings"></div>
+      <div class="chart-legend__item__title">Siblings</div>
+    </div>
+  </div>
+  <div id="chart-container"></div>
+  
+  
+
+</body></html>

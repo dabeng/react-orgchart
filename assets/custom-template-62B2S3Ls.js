@@ -1,0 +1,5 @@
+import"./ChartView-BdQkqgEN.js";import{t as e}from"./mount-BcNc6B-0.js";document.addEventListener(`DOMContentLoaded`,()=>{e({chartContainer:`#chart-container`,data:{name:`Lao Lao`,title:`general manager`,office:`白城`,children:[{name:`Bo Miao`,title:`department manager`,office:`北京`},{name:`Su Miao`,title:`department manager`,office:`北戴河`,children:[{name:`Tie Hua`,title:`senior engineer`,office:`北戴河`},{name:`Hei Hei`,title:`senior engineer`,office:`北戴河`}]},{name:`Yu Jie`,title:`department manager`,office:`长春`},{name:`Yu Li`,title:`department manager`,office:`长春`},{name:`Hong Miao`,title:`department manager`,office:`长春`},{name:`Yu Wei`,title:`department manager`,office:`长春`},{name:`Chun Miao`,title:`department manager`,office:`长春`},{name:`Yu Tie`,title:`department manager`,office:`长春`}]},nodeTemplate:function(e){return`
+        <span class="office">${e.office}</span>
+        <div class="title">${e.name}</div>
+        <div class="content">${e.title}</div>
+      `}})});
