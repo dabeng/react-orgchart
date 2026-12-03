@@ -2,6 +2,8 @@
 
 A React 19 organization chart based on the layout and interaction contracts of OrgChart 8. React renders the hierarchy, including compact branches and grouped families. The package does not depend on `orgchart`, jQuery or RxJS. React and React DOM are peers; the PNG and PDF renderers load on demand.
 
+[Live demo](https://dabeng.github.io/react-orgchart/) · [All examples](https://dabeng.github.io/react-orgchart/demo/index.html)
+
 ```tsx
 import { useRef } from 'react';
 import OrgChart, { type ChartHandle } from '@dabeng/react-orgchart';
@@ -74,6 +76,29 @@ npm test               # all four suites
 ```
 
 The homepage is a JSX example. `/demo/index.html` lists the 46 English reference examples, including editing, on-demand requests, maps, export and the 10,000-node chart. Both browser suites start their own Vite server. Cypress uses installed Chrome by default; set `CYPRESS_BROWSER` to another installed Cypress browser if necessary. Map tiles require a network connection; graph rendering and local portraits do not.
+
+## Deploying the demo
+
+With dependencies installed and Git push access to `origin`, run:
+
+```sh
+npm run deploy:demo
+```
+
+This builds the current working tree for `/react-orgchart/` and pushes only the contents of `build/` to `gh-pages`. After the first push, set **Settings > Pages > Build and deployment** to **Deploy from a branch**, select **gh-pages** and **/ (root)**, and save. Subsequent deploys use the same command; no npm release is needed.
+
+## Publishing to npm
+
+In the npm settings for `@dabeng/react-orgchart`, configure a GitHub Actions **Trusted Publisher** with owner `dabeng`, repository `react-orgchart`, and workflow filename `publish.yaml`. Leave the environment name blank. No npm token is required.
+
+From a clean, up-to-date release branch that includes the workflow, run:
+
+```sh
+npm version patch
+git push --follow-tags
+```
+
+Use `minor` or `major` instead of `patch` when appropriate. `npm version` creates the version commit and its `vX.Y.Z` tag. Pushing that tag triggers the workflow, which checks that the tag matches the package version, runs unit and integration tests, then builds and publishes the public package with provenance. The version must not already exist on npm.
 
 ## Migrating from 1.x
 

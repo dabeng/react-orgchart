@@ -14,8 +14,8 @@ const data = { id: 'director', name: 'Lao Lao', title: 'General manager', childr
 function Demo() {
   const [direction, setDirection] = useState<ChartOptions['direction']>('t2b');
   const [minimap, setMinimap] = useState(false);
-  return <main className="workbench"><header><img src="/demo/img/logo.png" alt="" width="40" height="40" />
-    <h1>React OrgChart</h1><a href="/demo/index.html">All examples</a></header>
+  return <main className="workbench"><header><img src="demo/img/logo.png" alt="" width="40" height="40" />
+    <h1>React OrgChart</h1><a href="demo/index.html">All examples</a></header>
     <section aria-label="Chart settings"><label>Direction <select value={direction} onChange={event => setDirection(event.target.value as ChartOptions['direction'])}>
       <option value="t2b">Top to bottom</option><option value="b2t">Bottom to top</option>
       <option value="l2r">Left to right</option><option value="r2l">Right to left</option>

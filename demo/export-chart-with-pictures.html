@@ -82,7 +82,7 @@ import { mountChart } from './mount';
       'nodeContent': 'title',
       'nodeID': 'id',
       'createNode': function(node, data) {
-        node.querySelector('.title')?.insertAdjacentHTML('beforeend', `<img class="avatar" src="/demo/img/avatar/${data.id}.jpg" crossorigin="anonymous" />`);
+        node.querySelector('.title')?.insertAdjacentHTML('beforeend', `<img class="avatar" src="img/avatar/${data.id}.jpg" crossorigin="anonymous" />`);
         const content = node.querySelector('.content');
         const symbol = node.querySelector('.symbol');
         if (content && symbol) {
