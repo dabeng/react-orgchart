@@ -1,0 +1,3 @@
+.orgchart [data-relation="parent"] > .title { background: #305b93; }
+.orgchart [data-relation="children"] > .title { background: #9b450b; }
+.orgchart [data-relation="siblings"] > .title { background: #765283; }

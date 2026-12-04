@@ -1,0 +1,78 @@
+{
+  "name": "Lao Lao",
+  "title": "general manager",
+  "children": [
+    {
+      "name": "Bo Miao",
+      "title": "department manager",
+      "collapsed": true,
+      "children": [
+        {
+          "name": "Li Jing",
+          "title": "senior engineer",
+          "id": "n3"
+        },
+        {
+          "name": "Li Xin",
+          "title": "senior engineer",
+          "collapsed": true,
+          "children": [
+            {
+              "name": "To To",
+              "title": "engineer",
+              "id": "n5"
+            },
+            {
+              "name": "Fei Fei",
+              "title": "engineer",
+              "id": "n6"
+            },
+            {
+              "name": "Xuan Xuan",
+              "title": "engineer",
+              "id": "n7"
+            }
+          ],
+          "id": "n4"
+        }
+      ],
+      "id": "n2"
+    },
+    {
+      "name": "Su Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Pang Pang",
+          "title": "senior engineer",
+          "id": "n9"
+        },
+        {
+          "name": "Hei Hei",
+          "title": "senior engineer",
+          "collapsed": true,
+          "children": [
+            {
+              "name": "Xiang Xiang",
+              "title": "UE engineer",
+              "id": "n11"
+            },
+            {
+              "name": "Dan Dan",
+              "title": "engineer",
+              "id": "n12"
+            },
+            {
+              "name": "Zai Zai",
+              "title": "engineer",
+              "id": "n13"
+            }
+          ],
+          "id": "n10"
+        }
+      ],
+      "id": "n8"
+    }
+  ],
+  "id": "n1"
+}

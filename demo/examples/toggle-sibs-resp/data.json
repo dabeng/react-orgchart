@@ -1,0 +1,46 @@
+{
+  "name": "Lao Lao",
+  "title": "general manager",
+  "children": [
+    {
+      "name": "Bo Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Ren Wu",
+          "title": "senior engineer",
+          "id": "n3"
+        },
+        {
+          "name": "Li Xin",
+          "title": "senior engineer",
+          "id": "n4"
+        }
+      ],
+      "id": "n2"
+    },
+    {
+      "name": "Su Miao",
+      "title": "department manager",
+      "id": "n5"
+    },
+    {
+      "name": "Hong Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Xing An",
+          "title": "senior engineer",
+          "id": "n7"
+        },
+        {
+          "name": "Yi Dian",
+          "title": "senior engineer",
+          "id": "n8"
+        }
+      ],
+      "id": "n6"
+    }
+  ],
+  "id": "n1"
+}

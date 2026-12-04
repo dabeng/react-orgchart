@@ -12,5 +12,12 @@
 }
 .orgchart .node .edge::before { border-color: var(--oc-control-color); }
 .orgchart .node .edge:hover::before { border-color: var(--oc-control-hover-color); }
+.orgchart ul li .node.allowedDrop { border-color: var(--oc-control-color); }
+.orgchart ul li .node.currentDropTarget { background-color: var(--oc-control-color); }
+.orgchart > .spinner::before, .orgchart .node > .spinner::before, .orgchart ~ .mask .spinner::before {
+  border-top-color: var(--oc-control-color, #1687a7);
+  border-bottom-color: var(--oc-control-color, #1687a7);
+  border-left-color: var(--oc-control-color, #1687a7);
+}
 .orgchart .node:focus-visible, .orgchart [role=button]:focus-visible { outline: 2px solid #005b79; }
 }

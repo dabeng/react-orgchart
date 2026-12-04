@@ -1,0 +1,47 @@
+{
+  "key": "delivery-director",
+  "employee": "Lao Lao",
+  "role": "Delivery director",
+  "children": [
+    {
+      "key": "west-manager",
+      "employee": "Bo Miao",
+      "role": "West manager",
+      "region": "west",
+      "children": [
+        {
+          "key": "west-planning",
+          "employee": "Tie Hua",
+          "role": "Planning lead",
+          "region": "west"
+        },
+        {
+          "key": "west-logistics",
+          "employee": "Yu Jie",
+          "role": "Logistics lead",
+          "region": "west"
+        }
+      ]
+    },
+    {
+      "key": "east-manager",
+      "employee": "Su Miao",
+      "role": "East manager",
+      "region": "east",
+      "children": [
+        {
+          "key": "east-planning",
+          "employee": "Hei Hei",
+          "role": "Planning lead",
+          "region": "east"
+        },
+        {
+          "key": "east-logistics",
+          "employee": "Yu Li",
+          "role": "Logistics lead",
+          "region": "east"
+        }
+      ]
+    }
+  ]
+}

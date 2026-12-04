@@ -10,7 +10,7 @@ function Card({ model, data, sharedChildren, nested }) {
   const { options } = model;
   const element = useRef(null);
   const compact = !!data.children?.length && usesCompactLayout(data, options, data.level);
-  const template = options.nodeTemplate?.(data);
+  const template = options.nodeTemplate?.(data, { hasChildren: Boolean(sharedChildren || data.children?.length) });
   const html = typeof template === 'string' ? template : null;
   useLayoutEffect(() => {
     const node = element.current;
@@ -90,7 +90,7 @@ function Surface({ model }) {
         chart.current.querySelector('.node.focused')?.classList.remove('focused');
         if (chart.current.contains(document.activeElement)) document.activeElement.blur();
       }}>
-      <ul className="nodes"><Groups model={model} groups={Array.isArray(datasource) ? datasource : [[datasource]]} /></ul>
+      <ul className={classes('nodes', options.visibleLevel === 0 && 'hidden')}><Groups model={model} groups={Array.isArray(datasource) ? datasource : [[datasource]]} /></ul>
     </div>
   </>;
 }

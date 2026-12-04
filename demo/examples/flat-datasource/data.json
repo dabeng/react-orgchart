@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "ELECTRONICS",
+    "parent_id": null
+  },
+  {
+    "id": 2,
+    "name": "TELEVISIONS",
+    "parent_id": 1
+  },
+  {
+    "id": 3,
+    "name": "TUBE",
+    "parent_id": 2
+  },
+  {
+    "id": 4,
+    "name": "LCD",
+    "parent_id": 2
+  },
+  {
+    "id": 5,
+    "name": "PLASMA",
+    "parent_id": 2
+  },
+  {
+    "id": 6,
+    "name": "PORTABLE ELECTRONICS",
+    "parent_id": 1
+  },
+  {
+    "id": 7,
+    "name": "MP3 PLAYERS",
+    "parent_id": 6
+  },
+  {
+    "id": 8,
+    "name": "FLASH",
+    "parent_id": 7
+  },
+  {
+    "id": 9,
+    "name": "CD PLAYERS",
+    "parent_id": 6
+  },
+  {
+    "id": 10,
+    "name": "2 WAY RADIOS",
+    "parent_id": 6
+  }
+]

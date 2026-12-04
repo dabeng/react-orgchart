@@ -2,10 +2,11 @@ describe('Pan & Zoom', () => {
 
   beforeEach(() => {
     cy.visit('demo/pan-zoom.html');
+    cy.get('#chart-container .orgchart').should('be.visible');
   });
 
   const chart = '.orgchart';
-  const chartContainer = '#chart-container';
+  const chartContainer = '#chart-container .oc-container';
   const pinchAnchorTolerance = 5;
   const dispatchTouchEvent = (win, target, type, touches) => {
     const touchLikePoints = touches.map((touch, index) => ({
@@ -154,7 +155,8 @@ describe('Pan & Zoom', () => {
     cy.window().then((win) => {
       const chartContainerElement = win.document.querySelector(chartContainer);
 
-      pinchAtPoint(win, chartContainerElement, { x: 160, y: 160 }, 40, 80);
+      const rect = chartContainerElement.getBoundingClientRect();
+      pinchAtPoint(win, chartContainerElement, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }, 40, 80);
     });
 
     cy.get(chart)
@@ -168,7 +170,8 @@ describe('Pan & Zoom', () => {
     cy.window().then((win) => {
       const chartContainerElement = win.document.querySelector(chartContainer);
 
-      pinchAtPoint(win, chartContainerElement, { x: 160, y: 160 }, 80, 40);
+      const rect = chartContainerElement.getBoundingClientRect();
+      pinchAtPoint(win, chartContainerElement, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }, 80, 40);
     });
 
     cy.get(chart)

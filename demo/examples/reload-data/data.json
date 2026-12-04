@@ -1,0 +1,47 @@
+{
+  "name": "Lao Lao",
+  "title": "general manager",
+  "children": [
+    {
+      "name": "Bo Miao",
+      "title": "department manager",
+      "id": "n2"
+    },
+    {
+      "name": "Su Miao",
+      "title": "department manager",
+      "id": "n3"
+    },
+    {
+      "name": "Yu Jie",
+      "title": "department manager",
+      "id": "n4"
+    },
+    {
+      "name": "Yu Li",
+      "title": "department manager",
+      "id": "n5"
+    },
+    {
+      "name": "Hong Miao",
+      "title": "department manager",
+      "id": "n6"
+    },
+    {
+      "name": "Yu Wei",
+      "title": "department manager",
+      "id": "n7"
+    },
+    {
+      "name": "Chun Miao",
+      "title": "department manager",
+      "id": "n8"
+    },
+    {
+      "name": "Yu Tie",
+      "title": "department manager",
+      "id": "n9"
+    }
+  ],
+  "id": "n1"
+}

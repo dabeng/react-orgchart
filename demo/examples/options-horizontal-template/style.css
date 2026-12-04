@@ -1,0 +1,2 @@
+[data-demo="options-horizontal-template"] .orgchart .node .avatar { float: left; width: 18px; height: 18px; margin: 1px 3px; object-fit: cover; border-radius: 3px; }
+[data-demo="options-horizontal-template"] .orgchart .node .edge::before { color: var(--oc-control-hover-color); }

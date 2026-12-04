@@ -1,20 +1,9 @@
 describe('Edit Chart', () => {
 
-  const editPanel = '#edit-panel';
   const ballgame = '.node:contains("Ball game")';
   const football = '.node:contains("Football")';
-  const viewState = '#rd-view';
-  const editState = '#rd-edit';
-  const selectedNode = '#selected-node';
-  const newNodes = '#new-nodelist .new-node';
-  const addInput = '#btn-add-input';
-  const removeInput = '#btn-remove-input';
-  const parentRel = '#rd-parent';
-  const childRel = '#rd-child';
-  const siblingRel = '#rd-sibling';
-  const addBtn = '#btn-add-nodes';
-  const deleteBtn = '#btn-delete-nodes';
-  const resetBtn = '#btn-reset';
+  const selectedNode = '.edit-section header strong';
+  const newNodes = '[aria-label^="New node name"]';
 
   beforeEach(() => {
     cy.visit('demo/edit-chart.html');
@@ -22,20 +11,18 @@ describe('Edit Chart', () => {
 
   it('add parent(root) node -- sports', () => {
     cy.get(ballgame).click();
-    cy.get(newNodes).eq(0).type('Sports');
-    cy.get(parentRel).click();
-    cy.get(addBtn).click();
-    cy.get(selectedNode).should('have.value', 'Ball game');
+    cy.get(newNodes).eq(0).clear().type('Sports');
+    cy.contains('button', 'Add parent').click();
+    cy.get(selectedNode).should('have.text', 'Ball game');
     cy.get(ballgame).should(($node) => {
-      expect($node.closest('.nodes').siblings('.node')).to.have.text('Sports');
+      expect($node.closest('.nodes').siblings('.node').children('.title')).to.have.text('Sports');
     });
   });
 
   it('add parent to a non-root node without changing its branch', () => {
     cy.get(football).click();
-    cy.get(newNodes).eq(0).type('Indoor sports');
-    cy.get(parentRel).click();
-    cy.get(addBtn).click();
+    cy.get(newNodes).eq(0).clear().type('Indoor sports');
+    cy.contains('button', 'Add parent').click();
 
     cy.get(ballgame).should(($root) => {
       const rootChildNodes = $root[0].nextElementSibling;
@@ -53,15 +40,14 @@ describe('Edit Chart', () => {
 
   it('add child nodes -- Futsal and Beach football', () => {
     cy.get(football).click();
-    cy.get(newNodes).eq(0).type('Futsal');
-    cy.get(addInput).click();
+    cy.get(newNodes).eq(0).clear().type('Futsal');
+    cy.contains('button', 'Add node row').click();
     cy.get(newNodes).eq(1).type('Beach football');
-    cy.get(addInput).click();
+    cy.contains('button', 'Add node row').click();
     cy.get(newNodes).eq(2).type('Robot football');
-    cy.get(removeInput).click();
-    cy.get(childRel).click();
-    cy.get(addBtn).click();
-    cy.get(selectedNode).should('have.value', 'Football');
+    cy.get('[aria-label="Remove node row 3"]').click();
+    cy.contains('button', 'Add children').click();
+    cy.get(selectedNode).should('have.text', 'Football');
     cy.get(football).should(($node) => {
       expect($node.siblings('.nodes').children('.hierarchy').length).to.equal(2);
     });
@@ -70,19 +56,18 @@ describe('Edit Chart', () => {
       expect($node.siblings('.nodes').find('.node:contains("Beach football")')).to.exist;
     });
 
-    cy.get(resetBtn).click();
+    cy.get('[aria-label="Reload data"]').click();
     cy.get(football).should('not.have.class', 'focused');
-    cy.get(selectedNode).should('have.value', '');
+    cy.get(selectedNode).should('have.text', 'No node selected');
     cy.get(newNodes).should('have.length', 1);
-    cy.get(childRel).should('not.be.checked');
+    cy.contains('button', 'Add child').should('be.disabled');
   });
 
   it('add sibling node -- Baseball', () => {
     cy.get(football).click();
-    cy.get(newNodes).eq(0).type('Baseball');
-    cy.get(siblingRel).click();
-    cy.get(addBtn).click();
-    cy.get(selectedNode).should('have.value', 'Football');
+    cy.get(newNodes).eq(0).clear().type('Baseball');
+    cy.contains('button', 'Add sibling').click();
+    cy.get(selectedNode).should('have.text', 'Football');
     cy.get(ballgame).should(($node) => {
       expect($node.siblings('.nodes').children('.hierarchy').length).to.equal(4);
       expect($node.siblings('.nodes').find('.node:contains("Baseball")')).to.exist;
@@ -91,9 +76,9 @@ describe('Edit Chart', () => {
 
   it('delete the football node', () => {
     cy.get(football).click();
-    cy.get(selectedNode).should('have.value', 'Football');
-    cy.get(deleteBtn).click();
-    cy.get(selectedNode).should('have.value', '');
+    cy.get(selectedNode).should('have.text', 'Football');
+    cy.get('[aria-label="Remove selected branch"]').click();
+    cy.get(selectedNode).should('have.text', 'No node selected');
     cy.get(football).should('not.exist');
   });
 

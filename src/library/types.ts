@@ -14,7 +14,7 @@ export interface ChartOptions {
   nodeId?: string;
   nodeTitle?: string;
   nodeContent?: string;
-  nodeTemplate?: (data: NodeData) => ReactNode;
+  nodeTemplate?: (data: NodeData, context: { hasChildren: boolean }) => ReactNode;
   createNode?: (element: HTMLElement, data: NodeData) => void;
   initCompleted?: (chart: HTMLElement) => void;
   icons?: Partial<Record<Icon, string>>;
@@ -70,6 +70,8 @@ export interface ChartHandle {
   addChildren(node: HTMLElement, children: NodeData[] | Family): void;
   addSiblings(node: HTMLElement, siblings: NodeData | NodeData[] | Family): void;
   removeNodes(node: HTMLElement): void;
+  moveNode(node: HTMLElement, newParent: HTMLElement): boolean;
+  expandToDepth(depth: number): void;
   export(filename?: string, extension?: Extension): Promise<HTMLCanvasElement> | false;
   exportPNG(canvas: HTMLCanvasElement, filename: string): void;
   exportPDF(canvas: HTMLCanvasElement, filename: string, scale?: number): Promise<void>;

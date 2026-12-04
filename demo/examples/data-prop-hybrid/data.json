@@ -1,0 +1,114 @@
+{
+  "id": "1",
+  "name": "Lao Lao",
+  "title": "general manager",
+  "children": [
+    {
+      "id": "2",
+      "name": "Bo Miao",
+      "title": "department manager"
+    },
+    {
+      "id": "3",
+      "name": "Su Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "id": "4",
+          "name": "Tie Hua",
+          "title": "senior engineer"
+        },
+        {
+          "id": "5",
+          "name": "Hei Hei",
+          "title": "senior engineer",
+          "children": [
+            {
+              "id": "6",
+              "name": "Pang Pang",
+              "title": "engineer",
+              "children": [
+                {
+                  "id": "18",
+                  "name": "Er Pang",
+                  "title": "engineer",
+                  "children": [
+                    {
+                      "id": "19",
+                      "name": "San Pang",
+                      "title": "intern"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "7",
+              "name": "Dan Dan",
+              "title": "UE engineer",
+              "children": [
+                {
+                  "id": "8",
+                  "name": "Er Dan",
+                  "title": "engineer"
+                },
+                {
+                  "id": "9",
+                  "name": "San Dan",
+                  "title": "engineer",
+                  "children": [
+                    {
+                      "id": "10",
+                      "name": "Si Dan",
+                      "title": "intern"
+                    },
+                    {
+                      "id": "11",
+                      "name": "Wu Dan",
+                      "title": "intern"
+                    }
+                  ]
+                },
+                {
+                  "id": "12",
+                  "name": "Liu Dan",
+                  "title": "engineer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Chun Miao",
+      "title": "department manager",
+      "hybrid": true,
+      "children": [
+        {
+          "id": "14",
+          "name": "Bing Qin",
+          "title": "senior engineer"
+        },
+        {
+          "id": "15",
+          "name": "Yue Yue",
+          "title": "senior engineer",
+          "children": [
+            {
+              "id": "16",
+              "name": "Er Yue",
+              "title": "engineer"
+            },
+            {
+              "id": "17",
+              "name": "San Yue",
+              "title": "UE engineer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

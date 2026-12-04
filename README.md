@@ -50,8 +50,8 @@ Use `className` and `style` on the React component for the **container**; `chart
 | --- | --- |
 | Lifecycle | `init(partialOptions?)`, `setOptions(partialOptions)` or `setOptions(name, value)`, `destroy()`; each returns the handle |
 | Query | `getHierarchy(includeNodeData?)`, `getFlatDatasource()`, `getNodeState(node, relation?)`, `getRelatedNodes(node, relation)`, `getParent(node)`, `getChildren(node)`, `getSiblings(node)` |
-| Edit | `addAncestors(data, parentId)`, `addDescendants(data, parent)`, `addParent(node, data)`, `addChildren(node, data)`, `addSiblings(node, data)`, `removeNodes(node)` |
-| Visibility | `hideParent(node)`, `showParent(node)`, `hideChildren(node)`, `showChildren(node)`, `hideSiblings(node, side?)`, `showSiblings(node, side?)` |
+| Edit | `addAncestors(data, parentId)`, `addDescendants(data, parent)`, `addParent(node, data)`, `addChildren(node, data)`, `addSiblings(node, data)`, `removeNodes(node)`, `moveNode(node, newParent)` (returns `false` for invalid moves) |
+| Visibility | `hideParent(node)`, `showParent(node)`, `hideChildren(node)`, `showChildren(node)`, `hideSiblings(node, side?)`, `showSiblings(node, side?)`, `expandToDepth(depth)` (root = 1) |
 | Viewport | `setChartScale(chart, multiplier, anchor?)`, `attachMinimap()`, `detachMinimap()`, `updateMinimap(forceRefresh?)` |
 | Export | `export(filename?, extension?)`, `exportPNG(canvas, filename)`, `exportPDF(canvas, filename, scale?)` |
 
@@ -75,7 +75,19 @@ npm run test:compat    # upstream Cypress behavior specs against the React imple
 npm test               # all four suites
 ```
 
-The homepage is a JSX example. `/demo/index.html` lists the 46 English reference examples, including editing, on-demand requests, maps, export and the 10,000-node chart. Both browser suites start their own Vite server. Cypress uses installed Chrome by default; set `CYPRESS_BROWSER` to another installed Cypress browser if necessary. Map tiles require a network connection; graph rendering and local portraits do not.
+## Demo workbench
+
+The demo toolbar uses the same Lucide icons as the Vue workbench, in React blue. Icon-only controls have tooltips and accessible names.
+
+The header stays white, with a dark title and a plain blue version label. The directory, chart controls and active tabs use React blue. The data inspector and source viewer display their contents on the same neutral gray background. These colors are defined in `demo/workbench.css`. Feature demos keep distinct colors where they convey data, such as departments or reporting paths.
+
+The homepage, `demo/index.html` and the 46 original `demo/<id>.html` URLs all open the **native React workbench**. Select a demo in the searchable directory, use `#/<id>` or `?demo=<id>`, or share its direct link. `home.html` remains a small standalone JSX example.
+
+The source panel shows a standalone React component (`demo/examples/<id>/Example.tsx`) and only its supporting files. Copy them into the same folder in a React 19 + Vite app with `@dabeng/react-orgchart` installed, then render `<Example />`. Examples that need portraits, icon fonts or a map list those requirements in the panel. `Demo.tsx` adapts each example's options and data to the interactive preview; the workbench, editor and inspector are not dependencies of the standalone component and are not source tabs. Edit the example files and run `npm start`; no source-generation step is needed.
+
+Select a chart node to inspect its hierarchy, flat records, reporting path or relation state. **Datasource** lets you replace the input with JSON (valid unique IDs required). The toolbar controls the live chart; the editor can add, move or remove branches. **Reload data** restores the example. Edits are local to the current demo and not included in share links. Remote and on-demand examples fetch bundled JSON fixtures over HTTP. Map background tiles require network access; the office coordinates and portraits are local.
+
+Playwright builds and serves a production preview under `/react-orgchart/` and exercises direct links at desktop and mobile widths. Cypress starts a dev server and uses installed Chrome by default; set `CYPRESS_BROWSER` for another installed browser.
 
 ## Deploying the demo
 

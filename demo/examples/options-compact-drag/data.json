@@ -1,0 +1,96 @@
+{
+  "id": "studio",
+  "name": "Lao Lao",
+  "title": "Studio director",
+  "kind": "director",
+  "children": [
+    {
+      "id": "engineering-team",
+      "name": "Engineering",
+      "title": "Delivery team",
+      "kind": "team",
+      "children": [
+        {
+          "id": "member-tie",
+          "name": "Tie Hua",
+          "title": "Services engineer",
+          "kind": "member"
+        },
+        {
+          "id": "member-hei",
+          "name": "Hei Hei",
+          "title": "Platform engineer",
+          "kind": "member"
+        },
+        {
+          "id": "member-pang",
+          "name": "Pang Pang",
+          "title": "API engineer",
+          "kind": "member"
+        },
+        {
+          "id": "member-xiang",
+          "name": "Xiang Xiang",
+          "title": "UI engineer",
+          "kind": "member"
+        },
+        {
+          "id": "member-dan",
+          "name": "Dan Dan",
+          "title": "Quality engineer",
+          "kind": "member"
+        },
+        {
+          "id": "member-yu",
+          "name": "Yu Wei",
+          "title": "Data engineer",
+          "kind": "member"
+        },
+        {
+          "id": "member-chun",
+          "name": "Chun Miao",
+          "title": "Release engineer",
+          "kind": "member"
+        },
+        {
+          "id": "member-hong",
+          "name": "Hong Miao",
+          "title": "Security engineer",
+          "kind": "member"
+        }
+      ]
+    },
+    {
+      "id": "product-team",
+      "name": "Product",
+      "title": "Experience team",
+      "kind": "team",
+      "children": [
+        {
+          "id": "member-bo",
+          "name": "Bo Miao",
+          "title": "Product owner",
+          "kind": "member"
+        },
+        {
+          "id": "member-jie",
+          "name": "Yu Jie",
+          "title": "UX researcher",
+          "kind": "member"
+        },
+        {
+          "id": "member-li",
+          "name": "Yu Li",
+          "title": "Product designer",
+          "kind": "member"
+        },
+        {
+          "id": "member-miao",
+          "name": "Su Miao",
+          "title": "Content designer",
+          "kind": "member"
+        }
+      ]
+    }
+  ]
+}

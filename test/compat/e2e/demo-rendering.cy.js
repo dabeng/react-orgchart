@@ -146,8 +146,8 @@ describe('Demo Rendering and Configuration', () => {
 
   it('renders the map integration page shell without requiring map tiles', () => {
     cy.visit('demo/integrate-map.html');
-    cy.contains('h1', 'Map Integration Demo').should('be.visible');
-    cy.get('#map').should('exist');
+    cy.contains('h2', 'Map integration').should('be.visible');
+    cy.get('[aria-label="Office locations map"] .ol-viewport').should('exist');
     cy.get('#chart-container').should('exist');
   });
 

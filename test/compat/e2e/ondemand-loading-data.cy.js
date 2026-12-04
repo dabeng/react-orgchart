@@ -1,72 +1,33 @@
-describe('Load data on-demand', () => {
+describe('Load data on demand', () => {
+  beforeEach(() => cy.visit('demo/ondemand-loading-data.html'));
 
-  const sumiao = '#n1';
-  const heihei = '#n3';
-
-  beforeEach(() => {
-    cy.visit('demo/ondemand-loading-data.html');
-  });
-
-  it('load the descendants of hehei', () => {
-    cy.get(heihei).find('.bottomEdge, .request-control').should('not.exist');
-    cy.get(heihei).trigger('mouseenter').find('.request-children').click();
-    cy.get('#n5').should('exist');
-    cy.get(heihei).find('.request-control').should('not.exist');
-    cy.get(heihei).should(($node) => {
-      expect($node.siblings('.nodes').children('.hierarchy').length).to.equal(2);
-      expect($node.siblings('.nodes').children('.hierarchy').eq(0).find('.node:contains("Er Dan")')).to.exist;
-    });
-    cy.get(heihei).trigger('mouseenter').find('.bottomEdge').click();
+  it('loads the requested branch once and keeps its collapse controls working', () => {
+    cy.get('#n3').contains('button', 'Load children').click();
+    cy.get('#n5').should('have.attr', 'data-parent', 'n3');
+    cy.get('#n6').should('have.attr', 'data-parent', 'n5');
+    cy.get('#n7').should('have.attr', 'data-parent', 'n3');
+    cy.get('#n3').contains('button', 'Children loaded').should('be.disabled');
+    cy.get('#n3').trigger('mouseenter').find('.bottomEdge').click();
     cy.get('#n5').should('not.be.visible');
-    cy.get(heihei).find('.bottomEdge').click();
+    cy.get('#n3').find('.bottomEdge').click();
     cy.get('#n5').should('be.visible');
   });
 
-  it('load the ancestors of sumiao by expanding vertically', () => {
-    cy.get(sumiao).trigger('mouseenter').find('.request-parent').click();
-    cy.get('#n0').should('exist');
-    cy.get(sumiao).should(($node) => {
-      expect($node.closest('.nodes').siblings('.node:contains("Lao Lao")')).to.exist;
-      expect($node.closest('.hierarchy').siblings().length).to.equal(7);
+  ['Load ancestors', 'Load siblings'].forEach(label => {
+    it(`attaches the existing chart to its parent via ${label}`, () => {
+      cy.get('#n1').contains('button', label).click();
+      cy.get('#n1').should('have.attr', 'data-parent', 'n0');
+      cy.get('#n1').closest('.hierarchy').siblings().should('have.length', 7);
+      cy.get('#n1').contains('button', 'Ancestors loaded').should('be.disabled');
     });
   });
 
-  it('shows both sibling loading buttons on hover without duplicating them', () => {
-    cy.get(sumiao).find('.request-siblings').should('not.exist');
-    cy.get(sumiao).trigger('mouseenter').trigger('mouseenter');
-    cy.get(sumiao).find('.request-siblings').should('have.length', 2);
-    cy.get(sumiao).find('.request-siblings-left .oci-chevron-left').should('be.visible');
-    cy.get(sumiao).find('.request-siblings-right .oci-chevron-right').should('be.visible');
-    cy.get(sumiao).trigger('mouseleave').find('.request-siblings').should('not.exist');
-    cy.get(sumiao).trigger('mouseenter').find('.request-siblings').should('have.length', 2);
+  it('shows an HTTP error and lets the user retry a failed request', () => {
+    cy.get('#n2 .load-button').should('be.enabled');
+    cy.intercept({ method: 'GET', pathname: '**/descendants-n2.json', times: 1 }, { statusCode: 503 });
+    cy.get('#n2').contains('button', 'Load children').click();
+    cy.get('[role=alert]').should('contain.text', '503');
+    cy.get('#n2').contains('button', 'Load children').click();
+    cy.get('#n4').should('have.attr', 'data-parent', 'n2');
   });
-
-  [[sumiao, 'parent', '#n0'], [heihei, 'children', '#n5']].forEach(([node, relation, loadedNode]) => {
-    it('hides request controls on mouseleave while loading ' + relation + ' and preserves selection', () => {
-      cy.clock();
-      cy.get(node).focus().find('.request-control').should('not.exist');
-      cy.get(node).trigger('mouseenter').find('.request-' + relation).click();
-      cy.get(node).trigger('mouseleave').should('have.class', 'focused')
-        .find('.request-control, .edge').should('not.exist');
-      cy.tick(1000);
-      cy.get(loadedNode).should('exist');
-      cy.get(node).should('have.class', 'focused').find('.request-control, .edge').should('not.exist');
-    });
-  });
-
-  ['left', 'right'].forEach((side) => {
-    it('load the ancestors of sumiao by expanding horizontally from the ' + side, () => {
-      cy.clock();
-      cy.get(sumiao).trigger('mouseenter').find('.request-siblings-' + side).click();
-      cy.get(sumiao).find('.request-siblings').should('have.length', 2).and('be.disabled');
-      cy.tick(1000);
-      cy.get('#n0').should('exist');
-      cy.get(sumiao).find('.request-control').should('not.exist');
-      cy.get(sumiao).should(($node) => {
-        expect($node.closest('.nodes').siblings('.node:contains("Lao Lao")')).to.exist;
-        expect($node.closest('.hierarchy').siblings().length).to.equal(7);
-      });
-    });
-  });
-
 });

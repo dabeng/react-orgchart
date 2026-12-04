@@ -1,0 +1,55 @@
+{
+  "key": "design-director",
+  "label": "Lao Lao",
+  "role": "Design director",
+  "office": "Shanghai",
+  "avatar": "1.jpg",
+  "children": [
+    {
+      "key": "research-lead",
+      "label": "Bo Miao",
+      "role": "Research lead",
+      "office": "Beijing",
+      "avatar": "2.jpg",
+      "children": [
+        {
+          "key": "researcher",
+          "label": "Yu Jie",
+          "role": "UX researcher",
+          "office": "Beijing",
+          "avatar": "3.jpg"
+        }
+      ]
+    },
+    {
+      "key": "experience-lead",
+      "label": "Su Miao",
+      "role": "Experience lead",
+      "office": "Shanghai",
+      "avatar": "4.jpg",
+      "children": [
+        {
+          "key": "designer",
+          "label": "Tie Hua",
+          "role": "Product designer",
+          "office": "Shanghai",
+          "avatar": "5.jpg"
+        },
+        {
+          "key": "content-designer",
+          "label": "Hei Hei",
+          "role": "Content designer",
+          "office": "Shanghai",
+          "avatar": "6.jpg"
+        }
+      ]
+    },
+    {
+      "key": "systems-lead",
+      "label": "Hong Miao",
+      "role": "Design systems lead",
+      "office": "Shenzhen",
+      "avatar": "7.jpg"
+    }
+  ]
+}

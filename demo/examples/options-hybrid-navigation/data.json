@@ -1,0 +1,86 @@
+{
+  "id": "platform",
+  "name": "Lao Lao",
+  "title": "Platform director",
+  "children": [
+    {
+      "id": "engineering",
+      "name": "Su Miao",
+      "title": "Engineering manager",
+      "children": [
+        {
+          "id": "services",
+          "name": "Tie Hua",
+          "title": "Services lead",
+          "children": [
+            {
+              "id": "api",
+              "name": "Pang Pang",
+              "title": "API engineer"
+            },
+            {
+              "id": "data",
+              "name": "Xiang Xiang",
+              "title": "Data engineer"
+            }
+          ]
+        },
+        {
+          "id": "quality",
+          "name": "Hei Hei",
+          "title": "Quality lead",
+          "children": [
+            {
+              "id": "automation",
+              "name": "Dan Dan",
+              "title": "Automation engineer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "name": "Bo Miao",
+      "title": "Product manager",
+      "children": [
+        {
+          "id": "design",
+          "name": "Yu Jie",
+          "title": "Design lead",
+          "children": [
+            {
+              "id": "research",
+              "name": "Yu Li",
+              "title": "UX researcher"
+            },
+            {
+              "id": "experience",
+              "name": "Hong Miao",
+              "title": "Product designer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Chun Miao",
+      "title": "Operations manager",
+      "children": [
+        {
+          "id": "reliability",
+          "name": "Yu Wei",
+          "title": "Reliability lead",
+          "children": [
+            {
+              "id": "infrastructure",
+              "name": "Yu Tie",
+              "title": "Infrastructure engineer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

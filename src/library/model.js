@@ -84,6 +84,7 @@ export class ChartModel {
     this.publish();
     for (const entry of selected) this.nodeIndex.get(entry.source)?.classList.add(...entry.classes);
     if (focused && !active.isConnected) this.nodeIndex.get(focused)?.focus({ preventScroll: true });
+    this.chart?.dispatchEvent(createTriggeredEvent('change.orgchart'));
   }
   configure(overrides = {}, rebuild = false, sync = true) {
     overrides = Object.fromEntries(Object.entries(overrides).map(([key, value]) => [key, value === undefined ? defaults[key] : value]));
@@ -160,9 +161,39 @@ export class ChartModel {
     const current = this.source(node);
     if (!current) return;
     const location = findDataLocation(this.datasource, current);
-    if (!location.list) { this.destroy(); return; }
+    if (!location.list) {
+      const host = this.chartContainer;
+      this.destroy();
+      host?.dispatchEvent(createTriggeredEvent('change.orgchart'));
+      return;
+    }
     detach(location);
     this.edit();
+  }
+  moveNode(node, newParent) {
+    const current = this.source(node);
+    const target = this.source(newParent);
+    const location = current && findDataLocation(this.datasource, current);
+    if (!location?.list || !target || current === target || findDataLocation(current, target)
+      || this.getParent(node) === newParent) return false;
+    if (this.options.dropCriteria && !this.options.dropCriteria(node, this.getParent(node), newParent)) return false;
+    detach(location);
+    append(target, [current], Array.isArray(this.datasource));
+    this.edit();
+    return true;
+  }
+  expandToDepth(depth) {
+    if (!Number.isInteger(depth) || depth < 0) throw new RangeError('Depth must be a nonnegative integer');
+    const level = depth;
+    const expand = data => {
+      if (Array.isArray(data)) return data.forEach(expand);
+      if (data.children) { data.collapsed = data.level >= level; data.children.forEach(expand); }
+    };
+    expand(this.datasource);
+    this.init({ visibleLevel: level });
+    for (const node of this.chart?.querySelectorAll('.node.compact') ?? []) {
+      node.classList.toggle('looseMode', this.source(node).level < level);
+    }
   }
   dropHandler({ dropZone, originalEvent }) {
     const draggedNode = getState(this.chart, 'dragged');

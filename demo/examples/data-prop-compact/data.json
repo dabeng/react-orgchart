@@ -1,0 +1,142 @@
+{
+  "name": "Lao Lao",
+  "title": "general manager",
+  "children": [
+    {
+      "name": "Bo Miao",
+      "title": "department manager",
+      "compact": true,
+      "children": [
+        {
+          "name": "Fei Xuan",
+          "title": "engineer",
+          "id": "n3"
+        },
+        {
+          "name": "Er Xuan",
+          "title": "engineer",
+          "id": "n4"
+        },
+        {
+          "name": "San Xuan",
+          "title": "engineer",
+          "id": "n5"
+        },
+        {
+          "name": "Si Xuan",
+          "title": "engineer",
+          "compact": true,
+          "children": [
+            {
+              "name": "Feng Shou",
+              "title": "engineer",
+              "id": "n7"
+            },
+            {
+              "name": "Er Shou",
+              "title": "engineer",
+              "id": "n8"
+            },
+            {
+              "name": "San Shou",
+              "title": "engineer",
+              "id": "n9"
+            },
+            {
+              "name": "Si Shou",
+              "title": "engineer",
+              "id": "n10"
+            }
+          ],
+          "id": "n6"
+        },
+        {
+          "name": "Wu Xuan",
+          "title": "engineer",
+          "id": "n11"
+        }
+      ],
+      "id": "n2"
+    },
+    {
+      "name": "Su Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Tie Hua",
+          "title": "senior engineer",
+          "id": "n13"
+        },
+        {
+          "name": "Hei Hei",
+          "title": "senior engineer",
+          "children": [
+            {
+              "name": "Dan Dan",
+              "title": "engineer",
+              "id": "n15"
+            },
+            {
+              "name": "Er Dan",
+              "title": "engineer",
+              "id": "n16"
+            },
+            {
+              "name": "San Dan",
+              "title": "engineer",
+              "id": "n17"
+            },
+            {
+              "name": "Si Dan",
+              "title": "engineer",
+              "id": "n18"
+            },
+            {
+              "name": "Wu Dan",
+              "title": "engineer",
+              "id": "n19"
+            },
+            {
+              "name": "Liu Dan",
+              "title": "engineer",
+              "id": "n20"
+            },
+            {
+              "name": "Qi Dan",
+              "title": "engineer",
+              "id": "n21"
+            },
+            {
+              "name": "Ba Dan",
+              "title": "engineer",
+              "id": "n22"
+            },
+            {
+              "name": "Jiu Dan",
+              "title": "engineer",
+              "id": "n23"
+            },
+            {
+              "name": "Shi Dan",
+              "title": "engineer",
+              "id": "n24"
+            }
+          ],
+          "id": "n14"
+        },
+        {
+          "name": "Pang Pang",
+          "title": "senior engineer",
+          "id": "n25"
+        }
+      ],
+      "id": "n12"
+    },
+    {
+      "name": "Hong Miao",
+      "title": "department manager",
+      "id": "n26"
+    }
+  ],
+  "id": "n1"
+}

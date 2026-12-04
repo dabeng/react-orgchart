@@ -1,0 +1,17 @@
+{
+  "id": "n1",
+  "name": "Su Miao",
+  "title": "department manager",
+  "children": [
+    {
+      "id": "n2",
+      "name": "Tie Hua",
+      "title": "senior engineer"
+    },
+    {
+      "id": "n3",
+      "name": "Hei Hei",
+      "title": "senior engineer"
+    }
+  ]
+}

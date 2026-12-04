@@ -1,10 +1,13 @@
 describe('Demo Interactions', () => {
 
   it('loads the ajax datasource after showing its loading state', () => {
+    cy.intercept('GET', /\/ajax-datasource\/data\.json$/, (req) => {
+      req.continue((res) => res.setDelay(800));
+    });
     cy.visit('demo/ajax-datasource.html');
-    cy.get('#chart-container .spinner').should('exist');
+    cy.get('.loading-banner').should('contain.text', 'Loading JSON');
     cy.get('#chart-container .node .title', { timeout: 6000 }).should('contain.text', 'Lao Lao');
-    cy.get('#chart-container .spinner').should('not.exist');
+    cy.get('.loading-banner').should('not.exist');
   });
 
   it('centers the selected node', () => {
@@ -28,9 +31,8 @@ describe('Demo Interactions', () => {
   it('adds a sibling in the editable hybrid chart', () => {
     cy.visit('demo/edit-hybrid-chart.html');
     cy.contains('#chart-container .node .title', 'Football').closest('.node').click();
-    cy.get('#new-nodelist .new-node').type('Futsal');
-    cy.get('#rd-sibling').click();
-    cy.get('#btn-add-nodes').click();
+    cy.get('[aria-label="New node name"]').clear().type('Futsal');
+    cy.contains('button', 'Add sibling').click();
     cy.contains('#chart-container .node .title', 'Futsal').should('exist');
   });
 
@@ -83,24 +85,24 @@ describe('Demo Interactions', () => {
 
   it('filters matching nodes and clears the filter result', () => {
     cy.visit('demo/filter-node.html');
-    cy.get('#key-word').type('dan');
-    cy.get('#btn-filter-node').click();
-    cy.get('#chart-container .node.matched').should('have.length.at.least', 1);
-    cy.get('#chart-container .orgchart').should('have.class', 'noncollapsable');
-    cy.get('#btn-cancel').click();
-    cy.get('#chart-container .node.matched').should('not.exist');
-    cy.get('#chart-container .orgchart').should('not.have.class', 'noncollapsable');
+    cy.get('[aria-label="Filter nodes"]').type('dan');
+    cy.get('#chart-container .node[data-match]').should('have.length.at.least', 1);
+    cy.get('#chart-container .orgchart').should('have.attr', 'data-filtering');
+    cy.get('[aria-label="Clear filter"]').click();
+    cy.get('#chart-container .node[data-match]').should('not.exist');
+    cy.get('#chart-container .orgchart').should('not.have.attr', 'data-filtering');
   });
 
   it('exports the current unordered-list hierarchy as JSON', () => {
     cy.visit('demo/get-hierarchy.html');
-    cy.get('#btn-export-hier').click();
-    cy.get('pre').should('contain.text', 'n1').and('contain.text', 'n7');
+    cy.contains('button', 'Export hierarchy').click();
+    cy.get('#data-output pre').should('contain.text', 'n1').and('contain.text', 'n7');
   });
 
   it('exports current flat records and refreshes parent_id after a node move', () => {
     cy.visit('demo/get-flat-datasource.html');
-    cy.get('#flat-datasource-output').then(($output) => {
+    cy.contains('button', 'Export flat datasource').click();
+    cy.get('#data-output pre').then(($output) => {
       const records = JSON.parse($output.text());
       expect(records).to.have.length(7);
       expect(records[0]).to.deep.equal({ id: 'n1', name: 'Lao Lao', parent_id: null });
@@ -118,21 +120,21 @@ describe('Demo Interactions', () => {
       });
     });
     cy.get('#n4').should('have.attr', 'data-parent', 'n2');
-    cy.get('#btn-export-flat').click();
-    cy.get('#flat-datasource-output').should(($output) => {
+    cy.contains('button', 'Export flat datasource').click();
+    cy.get('#data-output pre').should(($output) => {
       const records = JSON.parse($output.text());
       expect(records).to.have.length(7);
       expect(records.find((record) => record.id === 'n4').parent_id).to.equal('n2');
     });
-    cy.get('pre').should('have.length', 1);
+    cy.get('.inspector pre').should('have.length', 1);
   });
 
   it('shows the flat export below the chart on a narrow viewport', () => {
     cy.viewport(390, 844);
     cy.visit('demo/get-flat-datasource.html');
-    cy.get('#btn-export-flat').click();
-    cy.get('#flat-datasource-output').should('contain.text', 'parent_id').and('contain.text', 'n7');
-    cy.get('.flat-output').then(($output) => {
+    cy.contains('button', 'Export flat datasource').click();
+    cy.get('#data-output').should('contain.text', 'parent_id').and('contain.text', 'n7');
+    cy.get('.inspector').then(($output) => {
       cy.get('#chart-container').then(($chart) => {
         expect($output[0].getBoundingClientRect().top).to.be.at.least($chart[0].getBoundingClientRect().bottom);
       });
@@ -143,20 +145,18 @@ describe('Demo Interactions', () => {
     cy.screenshot('get-flat-datasource-mobile');
   });
 
-  it('highlights and clears related nodes on hover', () => {
+  it('highlights the selected relationships and clears them on deselection', () => {
     cy.visit('demo/get-related-nodes.html');
-    cy.contains('#chart-container .node .title', 'Hei Hei').closest('.node').trigger('mouseenter');
-    cy.get('#chart-container .highlight-parent').should('exist');
-    cy.get('#chart-container .highlight-siblings').should('exist');
-    cy.get('#chart-container .highlight-children').should('exist');
-    cy.contains('#chart-container .node .title', 'Hei Hei').closest('.node').trigger('mouseleave');
-    cy.get('#chart-container .highlight-parent, #chart-container .highlight-siblings, #chart-container .highlight-children').should('not.exist');
+    cy.contains('#chart-container .node .title', 'Hei Hei').click();
+    ['parent', 'siblings', 'children'].forEach(kind => cy.get(`#chart-container [data-node-relation=${kind}]`).should('exist'));
+    cy.get('#chart-container .oc-container').click('bottomLeft');
+    cy.get('#chart-container [data-node-relation]').should('not.exist');
   });
 
   it('toggles the custom secondary menu created for each node', () => {
     cy.visit('demo/option-createNode.html');
-    cy.contains('#chart-container .node .title', 'Lao Lao').closest('.node').find('.second-menu-icon').click({ force: true });
-    cy.contains('#chart-container .node .title', 'Lao Lao').closest('.node').find('.second-menu').should('have.css', 'display', 'block');
+    cy.contains('#chart-container .node .title', 'Lao Lao').closest('.node').find('summary').click();
+    cy.contains('#chart-container .node .title', 'Lao Lao').closest('.node').find('details[open] img').should('be.visible');
   });
 
   it('switches to a hybrid layout on a narrow viewport', () => {
@@ -168,7 +168,7 @@ describe('Demo Interactions', () => {
 
   it('renders all 10,000 generated nodes', () => {
     cy.visit('demo/10000-nodes.html');
-    cy.get('#status', { timeout: 30000 }).should('contain.text', 'Initialization completed');
+    cy.get('.loading-banner', { timeout: 30000 }).should('contain.text', 'Initialization completed');
     cy.get('#chart-container .node').should('have.length', 10000);
   });
 
@@ -191,7 +191,7 @@ describe('Family Tree with Flat Datasource', () => {
     cy.get('.avatar').should('have.length', 10).each(($image) => {
       cy.wrap($image).should(($portrait) => {
         const portrait = $portrait[0];
-        expect(portrait.getAttribute('src')).to.equal('img/avatar/' + portrait.closest('.node').id + '.jpg');
+        expect(portrait.src).to.match(new RegExp('/demo/img/avatar/' + portrait.closest('.node').id + '\\.jpg$'));
         expect(portrait.complete).to.equal(true);
         expect(portrait.naturalWidth).to.be.greaterThan(0);
       });
