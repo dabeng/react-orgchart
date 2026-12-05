@@ -1,4 +1,8 @@
+![React OrgChart](./cover.jpg)
+
 # React OrgChart
+
+[English](README.md) | [简体中文](README.zh-cn.md) | [繁體中文](README.zh-tw.md)
 
 A React 19 organization chart based on the layout and interaction contracts of OrgChart 8. React renders the hierarchy, including compact branches and grouped families. The package does not depend on `orgchart`, jQuery or RxJS. React and React DOM are peers; the PNG and PDF renderers load on demand.
 
