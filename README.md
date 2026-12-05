@@ -79,9 +79,9 @@ npm test               # all four suites
 
 The demo toolbar uses the same Lucide icons as the Vue workbench, in React blue. Icon-only controls have tooltips and accessible names.
 
-The header stays white, with a dark title and a plain blue version label. The directory, chart controls and active tabs use React blue. The data inspector and source viewer display their contents on the same neutral gray background. These colors are defined in `demo/workbench.css`. Feature demos keep distinct colors where they convey data, such as departments or reporting paths.
+The header stays white, with a dark title, a plain blue version label, and a 64-pixel logo on desktop (30 pixels on narrow screens). The directory, chart controls and active tabs use React blue. The data inspector and source viewer display their contents on the same neutral gray background. These colors are defined in `demo/workbench.css`. Feature demos keep distinct colors where they convey data, such as departments or reporting paths.
 
-The homepage, `demo/index.html` and the 46 original `demo/<id>.html` URLs all open the **native React workbench**. Select a demo in the searchable directory, use `#/<id>` or `?demo=<id>`, or share its direct link. `home.html` remains a small standalone JSX example.
+The homepage, `demo/index.html` and the 46 original `demo/<id>.html` URLs all open the **native React workbench**. The browser tab stays titled **React OrgChart** when switching examples. The sidebar search placeholder includes the total number of examples. Select a demo in the searchable directory, use `#/<id>` or `?demo=<id>`, or share its direct link. `home.html` remains a small standalone JSX example.
 
 The source panel shows a standalone React component (`demo/examples/<id>/Example.tsx`) and only its supporting files. Copy them into the same folder in a React 19 + Vite app with `@dabeng/react-orgchart` installed, then render `<Example />`. Examples that need portraits, icon fonts or a map list those requirements in the panel. `Demo.tsx` adapts each example's options and data to the interactive preview; the workbench, editor and inspector are not dependencies of the standalone component and are not source tabs. Edit the example files and run `npm start`; no source-generation step is needed.
 

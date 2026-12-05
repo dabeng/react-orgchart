@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 test('directory navigation, share URLs and actual source files work on Pages', async ({ page, viewport }) => {
   await page.goto('?demo=reload-data');
   await page.getByRole('button', { name: 'Chart 2' }).click();
+  await expect(page).toHaveTitle('React OrgChart');
   await expect(page.locator('.metrics')).toContainText('3 nodes');
   await page.getByRole('tab', { name: 'chart-2.json' }).click();
   await expect(page.locator('#source-code')).toContainText('"name": "Su Miao"');
@@ -17,6 +18,7 @@ test('directory navigation, share URLs and actual source files work on Pages', a
   await page.getByRole('navigation').getByRole('link', { name: 'Minimap' }).click();
   await expect(page.locator('#source-code')).toContainText('minimap: true');
   await expect(page.locator('.orgchart-minimap-node').first()).toBeVisible();
+  await expect(page).toHaveTitle('React OrgChart');
   if (small) await expect(page.locator('nav')).toBeHidden();
   await expect(page.getByRole('link', { name: /^Direct link/ })).toHaveAttribute('href', '/react-orgchart/demo/minimap.html');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport!.width);

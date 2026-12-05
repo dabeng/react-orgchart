@@ -25,7 +25,6 @@ function App() {
     window.addEventListener('hashchange', navigate); window.addEventListener('popstate', navigate); window.addEventListener('keydown', escape);
     return () => { window.removeEventListener('hashchange', navigate); window.removeEventListener('popstate', navigate); window.removeEventListener('keydown', escape); };
   }, []);
-  useEffect(() => { document.title = `${info.name} · React OrgChart`; }, [info]);
   const Component = components.get(info.id)!;
   const groups = new Map<string, typeof demos>();
   for (const d of demos) {
@@ -41,9 +40,11 @@ function App() {
       <img src={`${base}logo.png`} alt="" width={30} height={30} /><h1>React OrgChart</h1><span className="version">React 19</span>
       <a className="repository" href="https://github.com/dabeng/react-orgchart">GitHub</a>
     </header>
-    <aside id="demo-sidebar" className={'sidebar' + (mobile ? ' open' : '')}><div className="sidebar-heading"><strong>Demos</strong><span>{demos.length}</span>
-      <button className="icon-button mobile-menu" title="Close demos" aria-label="Close demos" onClick={() => setMobile(false)}><X size={16} /></button></div>
-      <label className="search-field"><Search size={16} /><input type="search" aria-label="Search demos" placeholder="Search demos" value={search} onChange={e => setSearch(e.target.value)} /></label>
+    <aside id="demo-sidebar" className={'sidebar' + (mobile ? ' open' : '')}>
+      <div className="sidebar-search">
+        <label className="search-field"><Search size={16} aria-hidden="true" /><input type="search" aria-label="Search demos" placeholder={`Search within ${demos.length} demos`} value={search} onChange={e => setSearch(e.target.value)} /></label>
+        <button className="icon-button mobile-menu" title="Close demos" aria-label="Close demos" onClick={() => setMobile(false)}><X size={16} /></button>
+      </div>
       <nav aria-label="Demos">{Array.from(groups, ([group, list]) => <section key={group}><h2>{group}</h2>{list.map(demo =>
         <a key={demo.id} data-id={demo.id} href={`#/${demo.id}`} className={info === demo ? 'active' : ''} aria-current={info === demo ? 'page' : undefined}
           onClick={() => setMobile(false)}>{demo.name}</a>)}</section>)}</nav>
@@ -60,4 +61,5 @@ function App() {
     </Page.Provider></main>
   </div>;
 }
+document.title = 'React OrgChart';
 createRoot(document.getElementById('root')!).render(<App />);
