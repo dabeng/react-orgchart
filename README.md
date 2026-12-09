@@ -22,10 +22,10 @@ A React 19 organization chart based on the layout and interaction contracts of O
 
 ## Installation
 
-Use React 19 and React DOM 19. Once the scoped package is available on npm, install it and import the stylesheet as shown in Usage.
+Use React 19 and React DOM 19. Install version 8 explicitly to avoid installing the previous major version, then import the stylesheet as shown in Usage.
 
 ```sh
-npm install @dabeng/react-orgchart
+npm install @dabeng/react-orgchart@8.0.0
 ```
 
 ## Development

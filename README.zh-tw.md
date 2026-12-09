@@ -22,10 +22,10 @@
 
 ## 安裝
 
-需要 React 19 與 React DOM 19。作用域套件在 npm 可用後，執行下列安裝指令，再依「使用」中的範例匯入樣式。
+需要 React 19 與 React DOM 19。安裝時明確指定 8.0.0，避免裝到舊的 1.x，再依「使用」中的範例匯入樣式。
 
 ```sh
-npm install @dabeng/react-orgchart
+npm install @dabeng/react-orgchart@8.0.0
 ```
 
 ## 開發

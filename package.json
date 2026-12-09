@@ -5,9 +5,10 @@
   "type": "module",
   "license": "MIT",
   "author": "dabeng <dabeng413@gmail.com>",
-  "repository": "github:dabeng/react-orgchart",
+  "repository": { "type": "git", "url": "git+https://github.com/dabeng/react-orgchart.git" },
   "engines": { "node": ">=24" },
-  "files": ["dist", "README.md", "LICENSE", "src/LICENSE"],
+  "files": ["dist", "cover.jpg", "README.md", "LICENSE", "src/LICENSE"],
+  "publishConfig": { "access": "public" },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
