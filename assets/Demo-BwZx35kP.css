@@ -1,0 +1,1 @@
+[data-demo=options-compact-drag] .orgchart .node[data-kind=team]>.title{background-color:var(--oc-control-hover-color)}[data-demo=options-compact-drag] .orgchart .node[data-kind=team]>.content{border-color:var(--oc-control-hover-color)}

@@ -1,0 +1,1 @@
+[data-demo=nodes-of-different-widths] .node :is(.title,.content){width:auto;min-width:64px;padding-inline:5px}[data-demo=nodes-of-different-widths] .node{width:max-content}
