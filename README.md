@@ -6,7 +6,7 @@
 
 A React 19 organization chart based on the layout and interaction contracts of OrgChart 8. React renders the hierarchy, including compact branches and grouped families. The package does not depend on `orgchart`, jQuery or RxJS. React and React DOM are peers; the PNG and PDF renderers load on demand.
 
-**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Vanilla JavaScript](https://dabeng.github.io/orgchartjs/) · [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [Vue.js](https://dabeng.github.io/vue-orgchart/)
+**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Vanilla JavaScript](https://github.com/dabeng/orgchartjs) · [Web Components](https://github.com/dabeng/webcomponents-orgchart) · [Angular](https://github.com/dabeng/angular-orgchart) · [Vue.js](https://github.com/dabeng/vue-orgchart)
 
 ## Foreword
 

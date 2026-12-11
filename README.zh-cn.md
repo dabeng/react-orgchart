@@ -6,7 +6,7 @@
 
 适用于 React 19 的组织结构图组件，沿用 OrgChart 8 的布局与交互约定。层级结构由 React 渲染，支持紧凑分支与家庭分组。不依赖 `orgchart`、jQuery 或 RxJS；React 和 React DOM 是对等依赖，PNG 和 PDF 渲染器按需加载。
 
-**其他版本:** [原生 TypeScript](https://github.com/dabeng/OrgChart) · [原生 JavaScript](https://dabeng.github.io/orgchartjs/) · [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Angular](https://dabeng.github.io/angular-orgchart/) · [Vue.js](https://dabeng.github.io/vue-orgchart/)
+**其他版本:** [原生 TypeScript](https://github.com/dabeng/OrgChart) · [原生 JavaScript](https://github.com/dabeng/orgchartjs) · [Web Components](https://github.com/dabeng/webcomponents-orgchart) · [Angular](https://github.com/dabeng/angular-orgchart) · [Vue.js](https://github.com/dabeng/vue-orgchart)
 
 ## 写在前面的话
 
