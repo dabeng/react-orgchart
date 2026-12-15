@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React OrgChart API · 文档</title>
+  <link rel="icon" href="../logo.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-header"><div class="topbar">
+    <a class="brand" href="../zh-cn/index.html"><img src="../logo.png" alt="">React OrgChart <span>文档</span></a>
+    <nav class="site-links" aria-label="OrgChart">
+      <a href="../../">演示</a><a href="https://github.com/dabeng/react-orgchart">GitHub</a>
+    </nav>
+    <nav class="languages" aria-label="Language"><a href="../index.html" lang="en" hreflang="en">English</a><a href="../zh-cn/index.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="../zh-tw/index.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a></nav>
+  </div></header>
+  <div class="layout">
+    <nav class="sidebar section-tree" aria-label="本页目录"><ul><li><a href="#%E5%86%99%E5%9C%A8%E5%89%8D%E9%9D%A2%E7%9A%84%E8%AF%9D">写在前面的话</a></li><li><a href="#%E5%8A%9F%E8%83%BD%E7%89%B9%E6%80%A7">功能特性</a></li><li><a href="#90-%E6%96%B0%E5%8A%9F%E8%83%BD">9.0 新功能</a></li><li><a href="#%E5%AE%89%E8%A3%85">安装</a></li><li><a href="#%E5%BC%80%E5%8F%91">开发</a></li><li><details class="disclosure"><summary>在线示例</summary><ul><li><a href="#%E5%9C%A8%E7%BA%BF%E7%A4%BA%E4%BE%8B" aria-label="跳到本节: 在线示例">跳到本节</a></li><li><a href="#%E5%9C%A8%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C%E7%A4%BA%E4%BE%8B">在本地运行示例</a></li><li><a href="#%E5%B1%95%E5%BC%80%E4%B8%8E%E6%8A%98%E5%8F%A0%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95">展开与折叠回归测试</a></li><li><a href="#%E5%AE%B6%E8%B0%B1%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95">家谱回归测试</a></li></ul></details></li><li><details class="disclosure"><summary>使用</summary><ul><li><a href="#%E4%BD%BF%E7%94%A8" aria-label="跳到本节: 使用">跳到本节</a></li><li><a href="#%E5%AE%9E%E4%BE%8B%E5%8C%96%E7%BB%84%E7%BB%87%E7%BB%93%E6%9E%84%E5%9B%BE">实例化组织结构图</a></li><li><details class="disclosure"><summary>数据源结构</summary><ul><li><a href="#%E6%95%B0%E6%8D%AE%E6%BA%90%E7%BB%93%E6%9E%84" aria-label="跳到本节: 数据源结构">跳到本节</a></li><li><a href="#%E5%B8%A6-parent_id-%E7%9A%84%E6%89%81%E5%B9%B3%E8%AE%B0%E5%BD%95">带 parent_id 的扁平记录</a></li></ul></details></li><li><a href="#%E6%95%B0%E6%8D%AE%E5%B1%9E%E6%80%A7">数据属性</a></li><li><a href="#%E9%80%89%E9%A1%B9">选项</a></li><li><details class="disclosure"><summary>方法</summary><ul><li><a href="#%E6%96%B9%E6%B3%95" aria-label="跳到本节: 方法">跳到本节</a></li><li><a href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%A5%91%E7%BA%A6">数据与生命周期契约</a></li><li><a href="#api-%E5%8F%82%E8%80%83">API 参考</a></li><li><a href="#initoptions">init(options?)</a></li><li><a href="#setoptionspatch--setoptionskey-value">setOptions(patch) / setOptions(key, value)</a></li><li><a href="#destroy">destroy()</a></li><li><a href="#attachminimap">attachMinimap()</a></li><li><a href="#detachminimap">detachMinimap()</a></li><li><a href="#updateminimapforcerefresh">updateMinimap(forceRefresh?)</a></li><li><a href="#addancestorsdata-parentid">addAncestors(data, parentId)</a></li><li><a href="#adddescendantsdata-parent">addDescendants(data, parent)</a></li><li><a href="#addparentnode-parent">addParent(node, parent)</a></li><li><a href="#addsiblingsnode-siblings-position">addSiblings(node, siblings, position?)</a></li><li><a href="#addchildrennode-children">addChildren(node, children)</a></li><li><a href="#removenodesnode">removeNodes(node)</a></li><li><a href="#movenodenode-newparent">moveNode(node, newParent)</a></li><li><a href="#gethierarchyincludedata">getHierarchy(includeData?)</a></li><li><a href="#getflatdatasource">getFlatDatasource()</a></li><li><a href="#getnodestatenode-relation">getNodeState(node, relation?)</a></li><li><a href="#getrelatednodesnode-relation">getRelatedNodes(node, relation)</a></li><li><a href="#getparentnode">getParent(node)</a></li><li><a href="#getchildrennode">getChildren(node)</a></li><li><a href="#getsiblingsnode">getSiblings(node)</a></li><li><a href="#hideparentnode">hideParent(node)</a></li><li><a href="#showparentnode">showParent(node)</a></li><li><a href="#hidechildrennode">hideChildren(node)</a></li><li><a href="#showchildrennode">showChildren(node)</a></li><li><a href="#hidesiblingsnode-side">hideSiblings(node, side?)</a></li><li><a href="#showsiblingsnode-side">showSiblings(node, side?)</a></li><li><a href="#expandtodepthdepth">expandToDepth(depth)</a></li><li><a href="#setchartscalechart-multiplier-anchor">setChartScale(chart, multiplier, anchor?)</a></li><li><a href="#exportfilename-extension">export(filename?, extension?)</a></li><li><a href="#exportpngcanvas-filename">exportPNG(canvas, filename)</a></li><li><a href="#exportpdfcanvas-filename-scale">exportPDF(canvas, filename, scale?)</a></li></ul></details></li><li><a href="#%E4%BA%8B%E4%BB%B6">事件</a></li><li><details class="disclosure"><summary>使用技巧</summary><ul><li><a href="#%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7" aria-label="跳到本节: 使用技巧">跳到本节</a></li><li><a href="#%E4%BB%8E-1x-%E8%BF%81%E7%A7%BB">从 1.x 迁移</a></li></ul></details></li></ul></details></li><li><a href="#%E6%B5%8F%E8%A7%88%E5%99%A8%E5%85%BC%E5%AE%B9%E6%80%A7%E6%A3%80%E6%9F%A5">浏览器兼容性检查</a></li></ul></nav>
+    <details class="mobile-toc disclosure">
+      <summary>浏览章节</summary>
+      <nav class="section-tree" aria-label="本页目录"><ul><li><a href="#%E5%86%99%E5%9C%A8%E5%89%8D%E9%9D%A2%E7%9A%84%E8%AF%9D">写在前面的话</a></li><li><a href="#%E5%8A%9F%E8%83%BD%E7%89%B9%E6%80%A7">功能特性</a></li><li><a href="#90-%E6%96%B0%E5%8A%9F%E8%83%BD">9.0 新功能</a></li><li><a href="#%E5%AE%89%E8%A3%85">安装</a></li><li><a href="#%E5%BC%80%E5%8F%91">开发</a></li><li><details class="disclosure"><summary>在线示例</summary><ul><li><a href="#%E5%9C%A8%E7%BA%BF%E7%A4%BA%E4%BE%8B" aria-label="跳到本节: 在线示例">跳到本节</a></li><li><a href="#%E5%9C%A8%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C%E7%A4%BA%E4%BE%8B">在本地运行示例</a></li><li><a href="#%E5%B1%95%E5%BC%80%E4%B8%8E%E6%8A%98%E5%8F%A0%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95">展开与折叠回归测试</a></li><li><a href="#%E5%AE%B6%E8%B0%B1%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95">家谱回归测试</a></li></ul></details></li><li><details class="disclosure"><summary>使用</summary><ul><li><a href="#%E4%BD%BF%E7%94%A8" aria-label="跳到本节: 使用">跳到本节</a></li><li><a href="#%E5%AE%9E%E4%BE%8B%E5%8C%96%E7%BB%84%E7%BB%87%E7%BB%93%E6%9E%84%E5%9B%BE">实例化组织结构图</a></li><li><details class="disclosure"><summary>数据源结构</summary><ul><li><a href="#%E6%95%B0%E6%8D%AE%E6%BA%90%E7%BB%93%E6%9E%84" aria-label="跳到本节: 数据源结构">跳到本节</a></li><li><a href="#%E5%B8%A6-parent_id-%E7%9A%84%E6%89%81%E5%B9%B3%E8%AE%B0%E5%BD%95">带 parent_id 的扁平记录</a></li></ul></details></li><li><a href="#%E6%95%B0%E6%8D%AE%E5%B1%9E%E6%80%A7">数据属性</a></li><li><a href="#%E9%80%89%E9%A1%B9">选项</a></li><li><details class="disclosure"><summary>方法</summary><ul><li><a href="#%E6%96%B9%E6%B3%95" aria-label="跳到本节: 方法">跳到本节</a></li><li><a href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%A5%91%E7%BA%A6">数据与生命周期契约</a></li><li><a href="#api-%E5%8F%82%E8%80%83">API 参考</a></li><li><a href="#initoptions">init(options?)</a></li><li><a href="#setoptionspatch--setoptionskey-value">setOptions(patch) / setOptions(key, value)</a></li><li><a href="#destroy">destroy()</a></li><li><a href="#attachminimap">attachMinimap()</a></li><li><a href="#detachminimap">detachMinimap()</a></li><li><a href="#updateminimapforcerefresh">updateMinimap(forceRefresh?)</a></li><li><a href="#addancestorsdata-parentid">addAncestors(data, parentId)</a></li><li><a href="#adddescendantsdata-parent">addDescendants(data, parent)</a></li><li><a href="#addparentnode-parent">addParent(node, parent)</a></li><li><a href="#addsiblingsnode-siblings-position">addSiblings(node, siblings, position?)</a></li><li><a href="#addchildrennode-children">addChildren(node, children)</a></li><li><a href="#removenodesnode">removeNodes(node)</a></li><li><a href="#movenodenode-newparent">moveNode(node, newParent)</a></li><li><a href="#gethierarchyincludedata">getHierarchy(includeData?)</a></li><li><a href="#getflatdatasource">getFlatDatasource()</a></li><li><a href="#getnodestatenode-relation">getNodeState(node, relation?)</a></li><li><a href="#getrelatednodesnode-relation">getRelatedNodes(node, relation)</a></li><li><a href="#getparentnode">getParent(node)</a></li><li><a href="#getchildrennode">getChildren(node)</a></li><li><a href="#getsiblingsnode">getSiblings(node)</a></li><li><a href="#hideparentnode">hideParent(node)</a></li><li><a href="#showparentnode">showParent(node)</a></li><li><a href="#hidechildrennode">hideChildren(node)</a></li><li><a href="#showchildrennode">showChildren(node)</a></li><li><a href="#hidesiblingsnode-side">hideSiblings(node, side?)</a></li><li><a href="#showsiblingsnode-side">showSiblings(node, side?)</a></li><li><a href="#expandtodepthdepth">expandToDepth(depth)</a></li><li><a href="#setchartscalechart-multiplier-anchor">setChartScale(chart, multiplier, anchor?)</a></li><li><a href="#exportfilename-extension">export(filename?, extension?)</a></li><li><a href="#exportpngcanvas-filename">exportPNG(canvas, filename)</a></li><li><a href="#exportpdfcanvas-filename-scale">exportPDF(canvas, filename, scale?)</a></li></ul></details></li><li><a href="#%E4%BA%8B%E4%BB%B6">事件</a></li><li><details class="disclosure"><summary>使用技巧</summary><ul><li><a href="#%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7" aria-label="跳到本节: 使用技巧">跳到本节</a></li><li><a href="#%E4%BB%8E-1x-%E8%BF%81%E7%A7%BB">从 1.x 迁移</a></li></ul></details></li></ul></details></li><li><a href="#%E6%B5%8F%E8%A7%88%E5%99%A8%E5%85%BC%E5%AE%B9%E6%80%A7%E6%A3%80%E6%9F%A5">浏览器兼容性检查</a></li></ul></nav>
+    </details>
+    <main id="content" tabindex="-1"><article><p><img src="../cover.png" alt="React OrgChart" class="cover"></p>
+<h1>React OrgChart <a href="https://github.com/dabeng/react-orgchart/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a> <a href="https://www.npmjs.com/package/@dabeng/react-orgchart"><img src="https://img.shields.io/npm/v/@dabeng/react-orgchart" alt="npm version"></a></h1>
+<p><a href="../zh-tw/index.html">繁體中文</a> | <a href="../index.html">English</a></p>
+<p>适用于 React 19 的组织结构图组件，沿用 OrgChart 9 的布局与交互约定。层级结构由 React 渲染，支持紧凑分支与家庭分组。不依赖 <code>orgchart</code>、jQuery 或 RxJS；React 和 React DOM 是对等依赖，PNG 和 PDF 渲染器按需加载。</p>
+<p><strong>其他版本:</strong> <a href="https://github.com/dabeng/OrgChart">原生 TypeScript</a> · <a href="https://github.com/dabeng/orgchartjs">原生 JavaScript</a> · <a href="https://github.com/dabeng/webcomponents-orgchart">Web Components</a> · <a href="https://github.com/dabeng/angular-orgchart">Angular</a> · <a href="https://github.com/dabeng/vue-orgchart">Vue.js</a></p>
+<h2 id="写在前面的话">写在前面的话</h2>
+<p><a href="https://github.com/wesnolte/jOrgChart">jOrgChart</a> 用嵌套表格展示层级，<a href="https://github.com/dabeng/OrgChart">OrgChart</a> 延续这一思路，改用嵌套列表和原生 DOM 交互。React 版以 React 组件渲染层级，并保留核心布局和交互。</p>
+<h2 id="功能特性">功能特性</h2>
+<ul>
+<li>支持嵌套 JSON、乱序扁平记录、HTML 列表和按家庭分组的家谱。</li>
+<li>支持四种方向、垂直分支和紧凑布局。</li>
+<li>通过展开折叠、平移、缩放和小地图浏览大图。</li>
+<li>支持编辑与拖放，可保存为层级数据或扁平记录。</li>
+<li>使用 JSX 自定义节点，并将可见图表导出为 PNG 或 PDF。</li>
+</ul>
+<h2 id="90-新功能">9.0 新功能</h2>
+<p>传入 <code>{ nodes, edges }</code> 即可展示多位主管管理同一员工的有向无环图（DAG）。卡片及 JSX 模板仍由 React 渲染，每位员工只出现一次，排在其最深层的主管下方。图模式用 SVG 绘制连线；树形图和家谱仍用 CSS 连线。</p>
+<pre><code class="language-tsx">const data = {
+  nodes: ['研发', '交付', '小林'].map(id =&gt; ({ id, name: id })),
+  edges: [{ from: '研发', to: '小林' }, { from: '交付', to: '小林', kind: 'project' }],
+};
+&lt;OrgChart ref={chart} data={data} edgeTypes={{ project: { label: '项目交付', lineStyle: 'dashed' } }} /&gt;;
+</code></pre>
+<p>只要还有一条展开的路径，共同下属就保持可见。允许多个根节点和孤立节点。ID 遵循 <code>nodeId</code>；重复 ID、重复连线、未知端点、环路，以及带 <code>children</code> 或 <code>parent_id</code> 的图节点都会被拒绝。<code>dataFormat="auto"</code> 自动识别；旧树形数据如有同名自定义字段，可指定 <code>"tree"</code>；指定 <code>"graph"</code> 则只接受图数据。图模式仅支持自上而下的布局，不支持垂直或紧凑分支、拖放或同级排序。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>chart.current</code> 方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getGraph()</code> / <code>getEdges({ from?, to?, kind? })</code></td>
+<td>仅用于图，按输入顺序返回数据副本，包含已折叠的关系；多个筛选条件须同时满足。修改关系后用 <code>init({ data })</code> 重新载入。图模式的树形导出返回提示字符串。</td>
+</tr>
+<tr>
+<td><code>getParents(node)</code></td>
+<td>返回全部主管；没有唯一主管时，<code>getParent(node)</code> 返回 <code>null</code>。</td>
+</tr>
+<tr>
+<td><code>updateNode(id, patch)</code></td>
+<td>就地更新普通字段，返回原卡片或 <code>null</code>。不能修改标识、结构或布局字段。不会再次执行 <code>createNode</code>；可监听冒泡事件 <code>update.orgchart</code>，读取 <code>detail.node</code> 和 <code>detail.data</code>。</td>
+</tr>
+<tr>
+<td><code>addSiblings(node, batch, 'before' | 'after')</code></td>
+<td>在指定节点前后插入有序的一批同级节点，不拆散家庭分组；省略位置时沿用原有行为。</td>
+</tr>
+</tbody>
+</table></div>
+<p>树形图可用 <code>sortableSiblings</code> 启用鼠标和触屏排序，与 <code>draggable</code> 合用时拖到卡片中央还可更改主管。排序时，可取消的 <code>nodedrop.orgchart</code> 事件会提供 <code>detail.position</code>。</p>
+<p><strong>键盘与主题：</strong> 按 Tab 聚焦卡片，再按 Tab 进入控件，按 Enter 或空格展开、折叠。移开鼠标不会移除键盘聚焦的控件。默认纸张主题为绿色；在祖先元素设置 <code>data-oc-theme="red"</code> 或 <code>"blue"</code>，或使用示例页的 <strong>Theme</strong> 选择器。切换配色不会重建图表。可用 <code>--oc-node-background</code>、<code>--oc-selected-color</code>、<code>--oc-line-color</code> 自定义卡片、选中状态与连线。</p>
+<p><strong>示例：</strong> <a href="../../#/multi-parent">多位主管</a>、<a href="../../#/matrix-reporting">矩阵汇报</a>、<a href="../../#/layered-layout">分层布局</a>、<a href="../../#/global-reporting">跨区域汇报</a>、<a href="../../#/joint-ventures">合资持股</a>、<a href="../../#/reorg-timeline">组织调整时间线</a>、<a href="../../#/service-coverage">服务覆盖</a>、<a href="../../#/bicycle-parts">零件清单</a>、<a href="../../#/keyboard-navigation">方向键导航</a>、<a href="../../#/update-node">就地更新</a>、<a href="../../#/insert-siblings">同级插入</a>、<a href="../../#/sort-siblings">同级排序</a>。</p>
+<h2 id="安装">安装</h2>
+<p>需要 React 19 和 React DOM 19。安装时明确指定 9.0.0，避免装到旧的 1.x，再按「使用」中的示例导入样式。</p>
+<pre><code class="language-sh">npm install @dabeng/react-orgchart@9.0.0
+</code></pre>
+<h2 id="开发">开发</h2>
+<p>使用 Node.js 24 或更高版本，无需在相邻目录检出参考实现。</p>
+<pre><code class="language-sh">npm ci
+npm start
+npm run build
+npm run build:demo
+npm run typecheck
+npm run test:unit
+npm run test:integration
+npx playwright install chromium
+npm run test:e2e
+npm run test:compat
+npm test
+</code></pre>
+<p><code>build</code> 在 <code>dist/</code> 生成可发布的 ESM、CSS 和 TypeScript 声明；<code>build:demo</code> 将生产站点输出到 <code>build/</code>。端到端测试覆盖 58 个示例和 React 入口，兼容性测试用上游 Cypress 测试验证 React 实现。<code>npm test</code> 运行单元、集成、端到端和兼容性四套测试。</p>
+<h2 id="在线示例"><a href="../../">在线示例</a></h2>
+<p>桌面端左侧是示例目录，右侧显示可操作的图表、数据检查器和可复制的 <strong>Source code</strong>。窄屏下点 <strong>Demos</strong> 打开目录。下图用于说明 OrgChart 系列共用的图表布局。</p>
+<p>源码面板只显示独立 React 组件（<code>demo/examples/&lt;id&gt;/Example.tsx</code>）及其支持文件。将文件放进已安装 <code>@dabeng/react-orgchart</code> 的 React 19 + Vite 应用的同一目录，然后渲染 <code>&lt;Example /&gt;</code>。头像、图标字体或地图所需资源会在面板里注明。<code>Demo.tsx</code> 将示例配置和数据接入交互预览；工作台、编辑器和检查器都不是独立组件的依赖，也不作为源码标签显示。修改示例文件后，运行 <code>npm start</code> 即可预览，无需生成源码。</p>
+<p>选中节点可查看层级、扁平记录、汇报路径或关系状态。<strong>Datasource</strong> 可用 JSON 替换输入（ID 必须合法且唯一）。工具栏控制实时图表，编辑器支持添加、移动和移除分支；<strong>Reload data</strong> 可恢复示例。编辑仅保留在当前示例中，不会写入分享链接。远程和按需示例通过 HTTP 请求随站点提供的 JSON。地图底图需要联网，办公地点坐标和头像使用本地资源。</p>
+<ul>
+<li><a href="../../#/10000-nodes">渲染包含 10,000 个节点的组织图</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/10000-nodes.png" alt="渲染包含 10,000 个节点的组织图"></p>
+<ul>
+<li>
+<p><a href="../../#/ul-datasource">用 HTML 列表生成组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/local-datasource">用本地 JSON 生成组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/flat-datasource">载入带 <code>parent_id</code> 的扁平记录</a></p>
+</li>
+<li>
+<p><a href="../../#/pan-zoom">平移和缩放组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/bottom2top">从下到上绘制</a></p>
+</li>
+<li>
+<p><a href="../../#/left2right">从左到右绘制</a></p>
+</li>
+<li>
+<p><a href="../../#/right2left">从右到左绘制</a></p>
+</li>
+<li>
+<p><a href="../../#/toggle-sibs-resp">分别展开和折叠左右同级节点</a></p>
+</li>
+<li>
+<p><a href="../../#/ajax-datasource">从远程数据源获取完整层级</a></p>
+</li>
+<li>
+<p><a href="../../#/ondemand-loading-data">按需加载关联节点</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif" alt="按需加载关联节点"></p>
+<ul>
+<li>
+<p><a href="../../#/option-createNode">用 <code>createNode</code> 自定义节点</a></p>
+</li>
+<li>
+<p><a href="../../#/export-chart">将组织图导出为 PNG</a></p>
+</li>
+<li>
+<p><a href="../../#/export-chart-with-pictures">导出带头像的组织图</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/export-chart-with-pictures.png" alt="导出带头像的组织图"></p>
+<ul>
+<li>
+<p><a href="../../#/export-chart-pdf">将组织图导出为 PDF</a></p>
+</li>
+<li>
+<p><a href="../../#/integrate-map">将组织图与 OpenLayers 地图联动</a></p>
+</li>
+<li>
+<p><a href="../../#/edit-chart">交互式添加和删除节点</a></p>
+</li>
+<li>
+<p><a href="../../#/edit-hybrid-chart">编辑横向与纵向混排的组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/drag-drop">拖放节点以调整汇报关系</a></p>
+</li>
+<li>
+<p><a href="../../#/get-hierarchy">用 <code>getHierarchy()</code> 保存当前层级</a></p>
+</li>
+<li>
+<p><a href="../../#/get-flat-datasource">将当前层级保存为扁平记录</a></p>
+</li>
+<li>
+<p><a href="../../#/color-coded">用 CSS 类给节点分类着色</a></p>
+</li>
+<li>
+<p><a href="../../#/vertical-level">从指定层级改为垂直布局</a></p>
+</li>
+<li>
+<p><a href="../../#/default-collapsed">初始折叠指定分支</a></p>
+</li>
+<li>
+<p><a href="../../#/expand-to-given-depth">将后代节点展开到指定深度</a></p>
+</li>
+<li>
+<p><a href="../../#/reload-data">用新数据或选项刷新组织图</a></p>
+</li>
+<li>
+<p><a href="../../#/custom-template">使用自定义节点模板</a></p>
+</li>
+<li>
+<p><a href="../../#/level-offset">将节点放在特定层级</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/level-offset.png" alt="将节点放在特定层级"></p>
+<ul>
+<li><a href="../../#/nodes-of-different-widths">设置不同的节点宽度</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png" alt="设置不同的节点宽度"></p>
+<ul>
+<li>
+<p><a href="../../#/responsive-design">让组织图适应窄屏</a></p>
+</li>
+<li>
+<p><a href="../../#/drag-drop-hybrid-chart">在混合布局中拖放节点</a></p>
+</li>
+<li>
+<p><a href="../../#/data-prop-hybrid">只垂直排列选定的分支</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/data-prop-hybrid.png" alt="只垂直排列选定的分支"></p>
+<ul>
+<li>
+<p><a href="../../#/custom-icons">替换内置图标</a></p>
+</li>
+<li>
+<p><a href="../../#/data-prop-compact">紧凑排列含有大量子节点的分支</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/data-prop-compact.png" alt="紧凑排列含有大量子节点的分支"></p>
+<ul>
+<li><a href="../../#/family-tree">绘制包含配偶分组的家谱</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/family-tree.png" alt="绘制包含配偶分组的家谱"></p>
+<ul>
+<li>
+<p><a href="../../#/family-tree-with-flat-datasource">从扁平记录构建同一棵家谱树</a></p>
+</li>
+<li>
+<p><a href="../../#/familytree-custom-properties">在家谱中显示自定义属性标签</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/familytree-custom-properties.png" alt="在家谱中显示自定义属性标签"></p>
+<ul>
+<li><a href="../../#/minimap">用小地图浏览组织图</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/minimap.png" alt="用小地图浏览组织图"></p>
+<ul>
+<li>
+<p><a href="../../#/center-on-selected-node">将选中的节点居中显示</a></p>
+</li>
+<li>
+<p><a href="../../#/filter-node">按名称筛选节点</a></p>
+</li>
+<li>
+<p><a href="../../#/report-path">突出显示汇报路径</a></p>
+</li>
+<li>
+<p><a href="../../#/get-related-nodes">突出显示父、子或同级节点</a></p>
+</li>
+<li>
+<p><a href="../../#/options-hybrid-navigation">搭配混合布局、展开深度、同级切换与导航</a></p>
+</li>
+<li>
+<p><a href="../../#/options-compact-drag">搭配紧凑布局、拖放规则、平移和缩放</a></p>
+</li>
+<li>
+<p><a href="../../#/options-horizontal-template">搭配横向布局、自定义字段、模板和图标</a></p>
+</li>
+<li>
+<p><a href="../../#/options-export-navigation">搭配自下而上布局、导航与 PDF 导出</a></p>
+</li>
+</ul>
+<h3 id="在本地运行示例">在本地运行示例</h3>
+<p>在仓库根目录执行以下命令，打开 Vite 输出的地址。</p>
+<pre><code class="language-sh">npm ci
+npm start
+</code></pre>
+<h3 id="展开与折叠回归测试">展开与折叠回归测试</h3>
+<p>执行浏览器测试前，先用 <code>npx playwright install chromium</code> 安装 Chromium。</p>
+<pre><code class="language-sh">npm run test:e2e -- test/e2e/examples.spec.ts -g "collapse"
+</code></pre>
+<h3 id="家谱回归测试">家谱回归测试</h3>
+<p>运行家谱编辑和快照相关的单元、集成测试。</p>
+<pre><code class="language-sh">npm run test:unit
+npm run test:integration -- -t family
+</code></pre>
+<h2 id="使用">使用</h2>
+<h3 id="实例化组织结构图">实例化组织结构图</h3>
+<pre><code class="language-tsx">import { useRef } from 'react';
+import OrgChart, { type ChartHandle } from '@dabeng/react-orgchart';
+import '@dabeng/react-orgchart/style.css';
+
+const team = { id: 'manager', name: 'Lao Lao', title: 'Director', children: [
+  { id: 'engineering', name: 'Su Miao', title: 'Engineering' }
+] };
+
+export function Directory() {
+  const chart = useRef&lt;ChartHandle&gt;(null);
+  return &lt;&gt;
+    &lt;OrgChart ref={chart} data={team} nodeContent="title" pan zoom minimap /&gt;
+    &lt;button onClick={() =&gt; console.log(chart.current?.getFlatDatasource())}&gt;获取记录&lt;/button&gt;
+  &lt;/&gt;;
+}
+</code></pre>
+<h3 id="数据源结构">数据源结构</h3>
+<p><code>data</code> 支持嵌套对象、无序的 <code>parent_id</code> 扁平记录、家庭分组数组、<code>{ nodes, edges }</code> 关系图或 HTML <code>&lt;ul&gt;</code>。扁平记录必须有且仅有一个根节点，ID 必须唯一，父节点必须存在。数字 <code>0</code> 是合法 ID；同一 ID 的字符串和数字形式视为相同。空数组渲染空图。嵌套记录和子节点数组会被复制，因此编辑一个图表不会修改传入的数据或其他图表。保持数据引用不变可保留编辑；替换 <code>data</code> 会创建新图表。</p>
+<h4 id="带-parent_id-的扁平记录">带 <code>parent_id</code> 的扁平记录</h4>
+<pre><code class="language-tsx">const rows = [
+  { id: 2, parent_id: 0, name: 'Engineering' },
+  { id: 0, parent_id: null, name: 'Company' },
+];
+
+&lt;OrgChart data={rows} /&gt;;
+</code></pre>
+<p>按家庭分组的数据使用二维数组。扁平家谱记录的转换方法见<a href="https://github.com/dabeng/react-orgchart/blob/master/demo/examples/family-tree-with-flat-datasource/groupFamilies.ts">家谱转换示例</a>。</p>
+<pre><code class="language-tsx">const family = [[
+  { id: 'alex', name: 'Alex' },
+  { id: 'sam', name: 'Sam', children: [[{ id: 'lee', name: 'Lee' }]] },
+]];
+
+&lt;OrgChart data={family} /&gt;;
+</code></pre>
+<h3 id="数据属性">数据属性</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>默认标识字段，可用 <code>nodeId</code> 更换。编辑和存档建议使用唯一 ID。</td>
+</tr>
+<tr>
+<td><code>name</code>、<code>title</code></td>
+<td>默认标题字段及常用说明字段；设置 <code>nodeContent="title"</code> 才显示说明。</td>
+</tr>
+<tr>
+<td><code>children</code></td>
+<td>子节点记录或家庭分组。</td>
+</tr>
+<tr>
+<td><code>parent_id</code>、<code>family_id</code></td>
+<td>扁平父节点关系和家庭分组标识；不会自动转换 <code>family_id</code>。</td>
+</tr>
+<tr>
+<td><code>className</code>、<code>outsider</code></td>
+<td>添加节点 CSS 类，或标记家庭分组的外来成员。</td>
+</tr>
+<tr>
+<td><code>collapsed</code>、<code>hybrid</code>、<code>compact</code></td>
+<td>初始折叠子节点、垂直排列或紧凑排列。</td>
+</tr>
+<tr>
+<td>自定义字段</td>
+<td>可在回调中读取。层级偏移示例通过 <code>createNode</code> 读取 <code>levelOffset</code>，不同宽度示例则使用 CSS。</td>
+</tr>
+</tbody>
+</table></div>
+<p>根节点为第 1 层。<code>visibleLevel={false}</code> 初始显示一层，<code>true</code> 使用默认值 999，<code>0</code> 初始隐藏所有节点。<code>collapsed</code> 隐藏节点的子层级。<code>hybrid</code> 和 <code>verticalLevel</code> 优先于 <code>compact</code>。家庭成员共享分组，但每个子树仍归属于各自的父节点。<code>getHierarchy()</code> 保留分组，<code>getFlatDatasource()</code> 返回 <code>parent_id</code> 和生成的 <code>family_id</code> 字段。</p>
+<p>默认的标题和内容字段按纯文本渲染。推荐使用 JSX 定义模板，例如 <code>nodeTemplate={person =&gt; &lt;strong&gt;{String(person.name)}&lt;/strong&gt;}</code>。为兼容旧写法，<strong><code>nodeTemplate</code> 返回的字符串会作为可信 HTML 渲染，不会进行转义</strong>，不要用未经清理的用户输入拼接模板。<code>createNode(element, data)</code> 在挂载时、创建悬停控件前执行，<code>initCompleted(chart)</code> 在挂载完成后执行。控件在鼠标悬停或键盘聚焦时显示；控件支持 Enter 和空格键，指针移开后选中状态仍保留。</p>
+<h3 id="选项">选项</h3>
+<p>只有 <code>data</code> 必填，具体签名见 <a href="https://github.com/dabeng/react-orgchart/blob/master/src/library/types.ts">TypeScript 类型</a>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>默认值与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code>、<code>nodeId</code>、<code>nodeTitle</code>、<code>nodeContent</code></td>
+<td>数据源；ID、标题和第二行内容的字段名分别默认为 <code>id</code>、<code>name</code>、未设置。</td>
+</tr>
+<tr>
+<td><code>dataFormat</code>、<code>edgeTypes</code></td>
+<td><code>auto</code> 自动识别，也可指定 <code>tree</code> 或 <code>graph</code>。<code>edgeTypes</code> 按连线的 <code>kind</code> 设置图例标签和 <code>solid</code> / <code>dashed</code> 线型。</td>
+</tr>
+<tr>
+<td><code>nodeTemplate</code>、<code>createNode</code>、<code>initCompleted</code></td>
+<td>默认未设置。<code>nodeTemplate(data, { hasChildren })</code> 返回 React 节点（字符串作为可信 HTML 插入）；<code>createNode(element, data)</code> 在节点挂载时调用；<code>initCompleted(chart)</code> 在图表挂载后调用。家谱共享的子节点控件也会使 <code>hasChildren</code> 为 <code>true</code>。</td>
+</tr>
+<tr>
+<td><code>direction</code>、<code>visibleLevel</code></td>
+<td>默认 <code>t2b</code>；还有 <code>b2t</code>、<code>l2r</code>、<code>r2l</code>。初始深度默认 <code>999</code>，可用非负整数或布尔值，根为第 1 层。</td>
+</tr>
+<tr>
+<td><code>verticalLevel</code>、<code>compact</code>、<code>toggleSiblingsResp</code></td>
+<td>指定垂直布局起始层；用布尔值或 <code>(data) =&gt; boolean</code> 选择紧凑分支；同级节点的左右控件是否独立切换，默认 <code>false</code>。</td>
+</tr>
+<tr>
+<td><code>pan</code>、<code>zoom</code>、<code>minimap</code></td>
+<td>均默认 <code>false</code>。背景拖动、滚轮或双指缩放、小地图导航；小地图的滚轮不受 <code>zoom</code> 限制。</td>
+</tr>
+<tr>
+<td><code>zoomoutLimit</code>、<code>zoominLimit</code></td>
+<td><code>0.5</code>、<code>7</code>，含边界；须为有限正数，下限不大于上限，否则抛 <code>RangeError</code>。</td>
+</tr>
+<tr>
+<td><code>draggable</code>、<code>drag</code>、<code>dropCriteria</code></td>
+<td>默认关闭；同时传入时 <code>draggable</code> 优先。<code>dropCriteria(draggedNode, oldParent, dropZone)</code> 接收 DOM 元素（旧父节点可为 <code>null</code>），返回 <code>false</code> 拒绝目标。</td>
+</tr>
+<tr>
+<td><code>sortableSiblings</code></td>
+<td>默认 <code>false</code>。允许拖到同级节点之前或之后；同时启用 <code>draggable</code> 后，拖到节点中央可更换父节点。</td>
+</tr>
+<tr>
+<td><code>chartClass</code>、<code>icons</code></td>
+<td>图表类名默认为空；图标可部分覆盖，未指定项保留内置 <code>oci</code> 类。键名见<a href="../index.html#options">选项完整表</a>。</td>
+</tr>
+<tr>
+<td><code>exportButton</code>、<code>exportButtonName</code></td>
+<td><code>false</code>、<code>Export</code>；控制导出按钮及其文字。</td>
+</tr>
+<tr>
+<td><code>exportFilename</code>、<code>exportFileextension</code>、<code>exportScale</code></td>
+<td><code>OrgChart</code>、<code>png</code>、<code>2</code>；文件名不带扩展名，格式也可为 <code>pdf</code>，倍率控制画布分辨率。</td>
+</tr>
+<tr>
+<td><code>ref</code>、<code>className</code>、<code>style</code></td>
+<td>默认未设置；分别为 <code>Ref&lt;ChartHandle&gt;</code>、容器类名和容器内联样式。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="方法">方法</h3>
+<h4 id="数据与生命周期契约">数据与生命周期契约</h4>
+<p><code>chart</code> 和 <code>chartContainer</code> 提供原生 DOM 元素。方法参数应使用当前图表中的元素。调用 <code>init</code>、修改结构配置或将节点移到另一父节点后，应重新获取元素引用。</p>
+<p>句柄在 React 提交后可用。未注明返回值的操作返回 <code>void</code>。快照可同步读取；保存前先确认 <code>typeof snapshot !== "string"</code>。远程加载由应用执行，再通过 <code>data</code>、<code>addChildren</code> 或 <code>addAncestors</code> 更新图表。展开/折叠不发起请求。</p>
+<p>从当前图表获取节点元素，再读取编辑后的快照：</p>
+<pre><code class="language-tsx">const api = chart.current;
+const parent = api?.chart?.querySelector&lt;HTMLElement&gt;('.node[id="engineering"]');
+if (api &amp;&amp; parent) {
+  api.addChildren(parent, [{ id: 'platform', name: 'Platform' }]);
+  const snapshot = api.getHierarchy(true);
+  if (typeof snapshot !== 'string') console.log(snapshot);
+}
+</code></pre>
+<h4 id="api-参考">API 参考</h4>
+<h4 id="initoptions">init(options?)</h4>
+<p>传入可选的部分 ChartOptions，重新渲染并返回句柄。可在 destroy 后调用；只有显式替换 data 才会换掉原数据。</p>
+<h4 id="setoptionspatch--setoptionskey-value">setOptions(patch) / setOptions(key, value)</h4>
+<p>批量或逐项更新选项，返回句柄。平移、缩放、小地图和文件导出参数可原地更新；结构配置可能重建。后续变化的 props 可覆盖设置。</p>
+<h4 id="destroy">destroy()</h4>
+<p>清空渲染并释放资源，返回句柄。卸载时 React 自动清理；需要再次渲染时调用 init。</p>
+<h4 id="attachminimap">attachMinimap()</h4>
+<p>创建小地图；持续启用建议绑定 minimap prop。</p>
+<h4 id="detachminimap">detachMinimap()</h4>
+<p>移除小地图，不修改图表数据。</p>
+<h4 id="updateminimapforcerefresh">updateMinimap(forceRefresh?)</h4>
+<p>同步刷新小地图；传入 true 同时重绘预览节点。</p>
+<h4 id="addancestorsdata-parentid">addAncestors(data, parentId)</h4>
+<p>把现有根接到新祖先树内 parentId 对应的节点下。</p>
+<h4 id="adddescendantsdata-parent">addDescendants(data, parent)</h4>
+<p>向指定父节点追加子节点或家庭组。注意数据在前、DOM 元素在后。</p>
+<h4 id="addparentnode-parent">addParent(node, parent)</h4>
+<p>在所传节点上方插入一个父记录。</p>
+<h4 id="addsiblingsnode-siblings-position">addSiblings(node, siblings, position?)</h4>
+<p>追加同级记录或家庭组。若 node 是普通树根，传入含新同级节点的父记录，而不是同级数组。</p>
+<h4 id="addchildrennode-children">addChildren(node, children)</h4>
+<p>向 node 追加子节点或家庭组；节点 DOM 元素放在第一位。</p>
+<h4 id="removenodesnode">removeNodes(node)</h4>
+<p>移除该节点及其后代。移除普通树根会清空图表。</p>
+<h4 id="movenodenode-newparent">moveNode(node, newParent)</h4>
+<p>移动分支，成功返回 true；无效或不满足 dropCriteria 时返回 false。无需启用 draggable。</p>
+<h4 id="gethierarchyincludedata">getHierarchy(includeData?)</h4>
+<p>返回 IDs 和 children；传 true 返回完整记录。包括隐藏的已加载节点，保留家庭组。图表不存在、为空或缺少必要 ID 时返回诊断字符串。</p>
+<h4 id="getflatdatasource">getFlatDatasource()</h4>
+<p>返回深度优先记录，根的 parent_id 为 null。家谱有生成的 family_id；不含 children、level 或 parentId。失败时返回诊断字符串。</p>
+<h4 id="getnodestatenode-relation">getNodeState(node, relation?)</h4>
+<p>返回 { exist, visible }；省略关系则查询节点自身。visible 表示图表状态，不代表位于屏幕上。</p>
+<h4 id="getrelatednodesnode-relation">getRelatedNodes(node, relation)</h4>
+<p>关系为 parent、children 或 siblings。parent 返回 DOM 或 null，其余返回数组。</p>
+<h4 id="getparentnode">getParent(node)</h4>
+<p>返回直接父节点元素；没有父节点时返回 null。</p>
+<h4 id="getchildrennode">getChildren(node)</h4>
+<p>返回直接子节点元素数组，不递归查找后代。</p>
+<h4 id="getsiblingsnode">getSiblings(node)</h4>
+<p>返回同级节点的 DOM 元素数组，不包含自身。</p>
+<h4 id="hideparentnode">hideParent(node)</h4>
+<p>隐藏已加载的父节点关系，不删除记录。</p>
+<h4 id="showparentnode">showParent(node)</h4>
+<p>显示已加载的父节点；不会向服务器请求数据。</p>
+<h4 id="hidechildrennode">hideChildren(node)</h4>
+<p>收起当前子分支；已加载的数据仍保留。</p>
+<h4 id="showchildrennode">showChildren(node)</h4>
+<p>显示直接已加载的子节点；不会发起远程请求。</p>
+<h4 id="hidesiblingsnode-side">hideSiblings(node, side?)</h4>
+<p>隐藏同级节点。side 可指定 left 或 right，省略时作用于两侧。</p>
+<h4 id="showsiblingsnode-side">showSiblings(node, side?)</h4>
+<p>恢复指定侧的同级节点；省略 side 时作用于两侧。</p>
+<h4 id="expandtodepthdepth">expandToDepth(depth)</h4>
+<p>按非负整数深度重建可见层，根为 1、0 不显示；非法深度抛出 RangeError。</p>
+<h4 id="setchartscalechart-multiplier-anchor">setChartScale(chart, multiplier, anchor?)</h4>
+<p>传入渲染后的图表元素和正数倍率，1.2 表示放大 20%。可选视口坐标 { x, y } 默认为容器中心。</p>
+<h4 id="exportfilename-extension">export(filename?, extension?)</h4>
+<p>导出当前可见图表，文件名和格式默认取 props。忙碌或不可用时返回 false，否则返回 Promise<htmlcanvaselement>；失败时拒绝并派发 export-error.orgchart。</htmlcanvaselement></p>
+<h4 id="exportpngcanvas-filename">exportPNG(canvas, filename)</h4>
+<p>以指定文件名下载已有画布，不带后缀。返回 void。</p>
+<h4 id="exportpdfcanvas-filename-scale">exportPDF(canvas, filename, scale?)</h4>
+<p>把已有画布下载为 PDF。倍率默认 1；按需加载 jsPDF，返回 Promise<void>。</void></p>
+<h3 id="事件">事件</h3>
+<p>在图表或稳定的祖先元素上使用 <code>addEventListener()</code>，不通过 React <code>onNodeDrop</code> 等 props。祖先上的监听器在图表重建后仍有效。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>触发条件与参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init.orgchart</code></td>
+<td>图表挂载完成；<code>event.target</code> 为图表。</td>
+</tr>
+<tr>
+<td><code>show-children.orgchart</code>、<code>hide-children.orgchart</code></td>
+<td>节点控件展开或折叠关系；<code>children</code> 可换成 <code>parent</code> 或 <code>siblings</code>。</td>
+</tr>
+<tr>
+<td><code>nodedrop.orgchart</code></td>
+<td>交互拖放移动前；<code>detail</code> 包含 <code>draggedNode</code>、<code>dragZone</code>（旧父节点）、<code>dropZone</code>（新父节点）。<code>preventDefault()</code> 取消移动。</td>
+</tr>
+<tr>
+<td><code>otherdropped.orgchart</code></td>
+<td>外部项目放到节点上；读取 <code>detail.draggedItem</code>、<code>detail.dropZone</code>。</td>
+</tr>
+<tr>
+<td><code>change.orgchart</code></td>
+<td>结构编辑成功后；删除普通树根时从容器派发，其他编辑从图表派发。用快照方法读取结果。</td>
+</tr>
+<tr>
+<td><code>export-error.orgchart</code></td>
+<td><code>export()</code> 拒绝 Promise 时读取 <code>detail.error</code>。</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-tsx">// 放在 Directory 组件内；从 React 导入 useEffect。
+useEffect(() =&gt; {
+  const container = chart.current?.chartContainer;
+  if (!container) return;
+  const onChange = () =&gt; console.log(chart.current?.getHierarchy(true));
+  container.addEventListener('change.orgchart', onChange);
+  return () =&gt; container.removeEventListener('change.orgchart', onChange);
+}, []);
+</code></pre>
+<h3 id="使用技巧">使用技巧</h3>
+<p>组件的 <code>className</code> 和 <code>style</code> 作用于<strong>容器</strong>，<code>chartClass</code> 作用于<strong>图表本身</strong>。可以在 <code>.orgchart</code> 上覆盖 <code>--oc-line-color</code>、<code>--oc-hover-color</code>、<code>--oc-control-color</code>、<code>--oc-control-hover-color</code>、<code>--oc-node-width</code>、<code>--oc-row-height</code> 和 <code>--oc-duration</code> 来自定义纸张主题。样式表会遵循系统的减少动态效果设置。</p>
+<p>PNG 导出按需加载 <code>html2canvas</code>，PDF 还会加载 <code>jsPDF</code>。跨域图片需要 <code>crossOrigin="anonymous"</code>，图片服务器也必须允许 CORS。</p>
+<h4 id="从-1x-迁移">从 1.x 迁移</h4>
+<p>这是新的主版本。改为从包根路径导入组件及样式，不再使用 Babel 构建的 <code>dist/ChartContainer</code> 路径。将 <code>datasource</code> 改为 <code>data</code>，<code>containerClass</code> 改为 <code>className</code>，把 <code>NodeTemplate</code> 改为 <code>nodeTemplate={data =&gt; &lt;YourNode nodeData={data} /&gt;}</code>。应用自己的选择逻辑可通过模板的 React 事件处理器或 <code>createNode</code> 实现。旧版 RxJS 选择服务和 React 16 / CRA 示例应用不再包含在包中。</p>
+<h2 id="浏览器兼容性检查">浏览器兼容性检查</h2>
+<p>请使用当前版本的 Chrome、Edge、Firefox 或 Safari；不支持 Internet Explorer。Playwright 自动化测试覆盖 Chromium 的桌面和窄屏视口。</p>
+</article></main>
+  </div>
+</body>
+</html>
