@@ -71,37 +71,31 @@ describe('Pan & Zoom', () => {
     };
   };
 
-  it('drag the chart to the top', () => {
-    cy.get(chart)
-      .trigger('mousedown', { which: 1, pageX: 10, pageY: 200 })
-      .trigger('mousemove', { which: 1, pageX: 10, pageY: 100 })
-      .trigger('mouseup')
-      .should('have.css', 'transform', 'matrix(1, 0, 0, 1, 0, -100)');
-  });
-
-  it('drag the chart to the bottom', () => {
-    cy.get(chart)
-    .trigger('mousedown', { which: 1, pageX: 10, pageY: 100 })
-    .trigger('mousemove', { which: 1, pageX: 10, pageY: 200 })
-    .trigger('mouseup')
-    .should('have.css', 'transform', 'matrix(1, 0, 0, 1, 0, 100)');
-  });
-
-  it('drag the chart to the left', () => {
-    cy.get(chart)
-    .trigger('mousedown', { which: 1, pageX: 200, pageY: 10 })
-    .trigger('mousemove', { which: 1, pageX: 100, pageY: 10 })
-    .trigger('mouseup')
-    .should('have.css', 'transform', 'matrix(1, 0, 0, 1, -100, 0)');
-  });
-
-  it('drag the chart to the right', () => {
-    cy.get(chart)
-    .trigger('mousedown', { which: 1, pageX: 100, pageY: 10 })
-    .trigger('mousemove', { which: 1, pageX: 200, pageY: 10 })
-    .trigger('mouseup')
-    .should('have.css', 'transform', 'matrix(1, 0, 0, 1, 100, 0)');
-  });
+  for (const [direction, dx, dy] of [['top', 0, -100], ['bottom', 0, 100], ['left', -100, 0], ['right', 100, 0]]) {
+    it(`drag the chart to the ${direction}`, () => {
+      cy.get(chartContainer).scrollIntoView().then($container => {
+        const doc = $container[0].ownerDocument, surface = $container[0].querySelector(chart);
+        const rect = $container[0].getBoundingClientRect();
+        const hit = (x, y) => doc.elementFromPoint(x, y);
+        const send = (type, x, y) => hit(x, y).dispatchEvent(new doc.defaultView.MouseEvent(type, {
+          bubbles: true, clientX: x, clientY: y, buttons: type === 'mouseup' ? 0 : 1
+        }));
+        // Start on exposed paper, not on a card or behind the workbench sidebar.
+        for (let y = Math.max(0, rect.top) + 8; y < rect.bottom; y += 16) {
+          for (let x = Math.max(0, rect.left) + 8; x < rect.right; x += 16) {
+            const start = hit(x, y);
+            if (!surface.contains(start) || start.closest('.node') || !surface.contains(hit(x + dx, y + dy))) continue;
+            send('mousedown', x, y);
+            send('mousemove', x + dx, y + dy);
+            send('mouseup', x + dx, y + dy);
+            return;
+          }
+        }
+        throw new Error('No visible chart background for pan gesture');
+      });
+      cy.get(chart).should('have.css', 'transform', `matrix(1, 0, 0, 1, ${dx}, ${dy})`);
+    });
+  }
 
   it('zooms around the node under the mouse pointer', () => {
     cy.contains('.node .title', 'Lao Lao')

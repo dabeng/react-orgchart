@@ -1,8 +1,14 @@
 import type { CSSProperties, ReactNode, Ref } from 'react';
-import type { NodeData } from './flat';
+import type { NodeData } from './flat.js';
 
 export type Family = NodeData[][];
-export type DataSource = NodeData | NodeData[] | Family | HTMLUListElement;
+export type Id = string | number;
+export interface GraphEdge { from: Id; to: Id; kind?: string; [field: string]: unknown }
+export interface GraphData { nodes: (NodeData & { children?: never; parent_id?: never })[]; edges: GraphEdge[] }
+export interface EdgeType { label?: string; lineStyle?: 'solid' | 'dashed' }
+export type SiblingPosition = 'before' | 'after';
+export type NodePatch = Record<string, unknown> & Partial<Record<'id' | 'children' | 'parent_id' | 'parentId' | 'family_id' | 'level' | 'relationship' | 'className' | 'collapsed' | 'compact' | 'hybrid' | 'vertical' | 'associatedCompact' | 'outsider', never>>;
+export type DataSource = NodeData | NodeData[] | Family | GraphData | HTMLUListElement;
 export type Hierarchy = NodeData | Family;
 export type Relation = 'parent' | 'children' | 'siblings';
 type Side = 'left' | 'right';
@@ -11,6 +17,8 @@ type Icon = 'theme' | 'parentNode' | 'expandToUp' | 'collapseToDown' | 'collapse
 
 export interface ChartOptions {
   data: DataSource;
+  dataFormat?: 'auto' | 'tree' | 'graph';
+  edgeTypes?: Record<string, EdgeType>;
   nodeId?: string;
   nodeTitle?: string;
   nodeContent?: string;
@@ -26,6 +34,7 @@ export interface ChartOptions {
   toggleSiblingsResp?: boolean;
   drag?: boolean;
   draggable?: boolean;
+  sortableSiblings?: boolean;
   dropCriteria?: (draggedNode: HTMLElement, oldParent: HTMLElement | null, dropZone: HTMLElement) => boolean;
   pan?: boolean;
   zoom?: boolean;
@@ -51,8 +60,12 @@ export interface ChartHandle {
   updateMinimap(forceRefresh?: boolean): void;
   setChartScale(chart: HTMLElement, multiplier: number, anchor?: { x: number; y: number }): void;
   getHierarchy(includeData?: boolean): Hierarchy | string;
+  getGraph(): GraphData;
+  getEdges(filter?: Pick<Partial<GraphEdge>, 'from' | 'to' | 'kind'>): GraphEdge[];
+  getParents(node: HTMLElement): HTMLElement[];
+  updateNode(id: Id, patch: NodePatch): HTMLElement | null;
   getFlatDatasource(): NodeData[] | string;
-  getNodeState(node: HTMLElement, relation?: Relation): { exist: boolean; visible: boolean };
+  getNodeState(node: HTMLElement, relation?: Relation | 'self'): { exist: boolean; visible: boolean };
   getParent(node: HTMLElement): HTMLElement | null;
   getChildren(node: HTMLElement): HTMLElement[];
   getSiblings(node: HTMLElement): HTMLElement[];
@@ -69,6 +82,7 @@ export interface ChartHandle {
   addDescendants(data: NodeData[] | Family, parent: HTMLElement): void;
   addChildren(node: HTMLElement, children: NodeData[] | Family): void;
   addSiblings(node: HTMLElement, siblings: NodeData | NodeData[] | Family): void;
+  addSiblings(node: HTMLElement, siblings: NodeData[] | Family, position: SiblingPosition): void;
   removeNodes(node: HTMLElement): void;
   moveNode(node: HTMLElement, newParent: HTMLElement): boolean;
   expandToDepth(depth: number): void;

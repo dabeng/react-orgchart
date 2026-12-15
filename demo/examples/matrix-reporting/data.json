@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {
+      "id": "eng",
+      "name": "Engineering manager"
+    },
+    {
+      "id": "project",
+      "name": "Project lead"
+    },
+    {
+      "id": "lin",
+      "name": "Lin"
+    },
+    {
+      "id": "sam",
+      "name": "Sam"
+    }
+  ],
+  "edges": [
+    {
+      "from": "eng",
+      "to": "lin",
+      "kind": "functional"
+    },
+    {
+      "from": "project",
+      "to": "lin",
+      "kind": "project"
+    },
+    {
+      "from": "eng",
+      "to": "sam",
+      "kind": "functional"
+    }
+  ]
+}

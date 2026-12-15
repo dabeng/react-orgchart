@@ -1,0 +1,49 @@
+[
+  {
+    "id": "ceo",
+    "name": "CEO",
+    "parent_id": null
+  },
+  {
+    "id": "apac",
+    "name": "APAC president",
+    "parent_id": "ceo"
+  },
+  {
+    "id": "china",
+    "name": "China GM",
+    "parent_id": "apac"
+  },
+  {
+    "id": "shanghai",
+    "name": "Shanghai R&D",
+    "parent_id": "china",
+    "functional": "research"
+  },
+  {
+    "id": "lab",
+    "name": "Shanghai lab",
+    "parent_id": "shanghai"
+  },
+  {
+    "id": "europe",
+    "name": "Europe GM",
+    "parent_id": "ceo"
+  },
+  {
+    "id": "berlin",
+    "name": "Berlin R&D",
+    "parent_id": "europe",
+    "functional": "research"
+  },
+  {
+    "id": "prototype",
+    "name": "Prototype lab",
+    "parent_id": "berlin"
+  },
+  {
+    "id": "research",
+    "name": "Global R&D VP",
+    "parent_id": "ceo"
+  }
+]

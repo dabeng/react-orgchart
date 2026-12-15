@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ChartHandle, ChartOptions, DataSource, Hierarchy, NodeData } from '../src/library';
+import type { ChartHandle, ChartOptions, DataSource, GraphData, Hierarchy, NodeData } from '../src/library';
+import { makeGraph } from '../src/library/graph.js';
 import { fromRows } from '../src/library/flat';
 
 export type Options = Omit<ChartOptions, 'data'>;
@@ -42,6 +43,7 @@ export function useDemo(initial: DataSource | null, base: Options, convert = ide
   const options = { ...base, ...overrides };
   const key = options.nodeId ?? 'id';
   const [hierarchy, setHierarchy] = useState<Hierarchy | string | null>(null);
+  const [graph, setGraph] = useState<GraphData | null>(null);
   const [rows, setRows] = useState<NodeData[]>([]);
   const [selectedId, select] = useState('');
   const [filter, setFilter] = useState('');
@@ -57,9 +59,11 @@ export function useDemo(initial: DataSource | null, base: Options, convert = ide
   const refresh = useCallback(() => {
     if (!mounted.current) return;
     const api = chart.current;
-    const snapshot = api?.chart ? api.getHierarchy(true) : null;
+    const graph = api?.chart?.matches('.graph-chart') ? api.getGraph() : null;
+    setGraph(graph);
+    const snapshot = api?.chart && !graph ? api.getHierarchy(true) : null;
     setHierarchy(snapshot);
-    const list = api?.chart ? api.getFlatDatasource() : [];
+    const list = graph?.nodes ?? (api?.chart ? api.getFlatDatasource() : []);
     setRows(Array.isArray(list) ? list : []);
     tick(n => n + 1);
   }, []);
@@ -77,6 +81,7 @@ export function useDemo(initial: DataSource | null, base: Options, convert = ide
     const controller = new AbortController();
     const opts = { signal: controller.signal };
     host.addEventListener('change.orgchart', refresh, opts);
+    host.addEventListener('update.orgchart', refresh, opts);
     for (const relation of ['parent', 'children', 'siblings']) {
       for (const type of ['show', 'hide']) host.addEventListener(`${type}-${relation}.orgchart`, () => tick(n => n + 1), opts);
     }
@@ -84,9 +89,12 @@ export function useDemo(initial: DataSource | null, base: Options, convert = ide
     host.addEventListener('transitionend', event => { if (event.target instanceof Element && event.target.matches('.node') && event.propertyName === 'opacity') tick(n => n + 1); }, opts);
     return () => controller.abort();
   }, [refresh]);
+  const currentOptions = useRef(options);
+  currentOptions.current = options;
   const replace = useCallback((source: DataSource) => {
     const next = convert(source);
-    if (!(next instanceof HTMLUListElement)) validate(next, key);
+    const opts = currentOptions.current;
+    if (!(next instanceof HTMLUListElement) && !makeGraph(next, { ...opts, nodeId: key, direction: opts.direction ?? 't2b', draggable: opts.draggable ?? opts.drag })) validate(next, key);
     start.current = performance.now();
     select(''); setFilter(''); setError('');
     setData(next instanceof HTMLUListElement ? next : structuredClone(next));
@@ -162,7 +170,7 @@ export function useDemo(initial: DataSource | null, base: Options, convert = ide
     };
   }, [filter, byId, options.nodeTitle, options.nodeContent, key]);
   return { chart, chartProps: { ...options, ref: chart, data: data ?? {}, initCompleted: onInit, className: 'demo-chart' },
-    data, options, key, setOverrides, replace, attachList, refresh, hierarchy, rows, selected, selectedId, selectedNode,
+    data, options, key, setOverrides, replace, attachList, refresh, hierarchy, graph, rows, selected, selectedId, selectedNode,
     select, lookup, path, relations, filter, setFilter, editor, setEditor, tab, inspect, inspector, error, setError, elapsed,
     revision, listeners, center, run, apply: () => run(() => replace(JSON.parse(editor))) };
 }

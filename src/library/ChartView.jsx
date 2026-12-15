@@ -1,4 +1,4 @@
-import { Fragment, useImperativeHandle, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Fragment, useImperativeHandle, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { ChartModel } from './model.js';
 import { getState, setState, usesCompactLayout } from './browser.js';
@@ -6,12 +6,15 @@ import './theme.css';
 
 const classes = (...values) => values.filter(Boolean).join(' ');
 
-function Card({ model, data, sharedChildren, nested }) {
+function Card({ model, data, sharedChildren, nested, vertex }) {
   const { options } = model;
   const element = useRef(null);
   const compact = !!data.children?.length && usesCompactLayout(data, options, data.level);
-  const template = options.nodeTemplate?.(data, { hasChildren: Boolean(sharedChildren || data.children?.length) });
+  const hasChildren = Boolean(sharedChildren || data.children?.length || vertex?.children.size);
+  const [revision, refresh] = useReducer(value => value + 1, 0);
+  const template = useMemo(() => options.nodeTemplate?.(data, { hasChildren }), [options.nodeTemplate, data, hasChildren, revision]);
   const html = typeof template === 'string' ? template : null;
+  const htmlParts = useRef({ value: null, roots: [] });
   useLayoutEffect(() => {
     const node = element.current;
     const record = { ...data };
@@ -23,23 +26,40 @@ function Card({ model, data, sharedChildren, nested }) {
   });
   useLayoutEffect(() => {
     const node = element.current;
+    if (htmlParts.current.value === html) return;
+    for (const root of htmlParts.current.roots) if (root.parentNode === node) root.remove();
+    htmlParts.current = { value: html, roots: [] };
+    if (html === null) return;
+    const fragment = node.ownerDocument.createElement('template');
+    fragment.innerHTML = html;
+    htmlParts.current.roots = [...fragment.content.childNodes];
+    node.prepend(fragment.content);
+  }, [html]);
+  useLayoutEffect(() => {
+    const node = element.current;
     if (getState(node, 'created')) return;
-    if (html !== null) node.insertAdjacentHTML('afterbegin', html);
     setState(node, 'created', true);
     options.createNode?.(node, data);
   }, [model, data, options, html]);
   useLayoutEffect(() => {
     const node = element.current;
-    return () => { if (model.nodeIndex.get(data) === node) model.nodeIndex.delete(data); };
+    model.cardUpdates.set(data, refresh);
+    return () => {
+      if (model.nodeIndex.get(data) === node) model.nodeIndex.delete(data);
+      if (model.cardUpdates.get(data) === refresh) model.cardUpdates.delete(data);
+    };
   }, [model, data]);
   return <div ref={element} id={data[options.nodeId] ?? undefined} data-parent={data.parentId ?? undefined}
-    className={classes('node', data.className, data.outsider && 'outsider', data.level > options.visibleLevel && 'slide-up', compact && 'compact', compact && (nested % 2 ? 'odd' : 'even'))}
-    tabIndex={0} draggable={options.draggable || undefined}
+    className={classes('node', data.className, data.outsider && 'outsider', !vertex && data.level > options.visibleLevel && 'slide-up', compact && 'compact', compact && (nested % 2 ? 'odd' : 'even'))}
+    tabIndex={0} draggable={options.draggable || options.sortableSiblings || undefined}
     style={compact ? { gridTemplateColumns: `repeat(${Math.floor(Math.sqrt(data.children.length + 1))}, auto)` } : undefined}>
     {options.nodeTemplate ? (html === null ? template : null) : <>
-      <div className="title">{(sharedChildren || !!data.children?.length) && <i className={`${options.icons.theme} ${options.icons.parentNode} parentNodeSymbol`} />}{String(data[options.nodeTitle] ?? '')}</div>
-      {options.nodeContent !== undefined && <div className="content">{String(data[options.nodeContent] ?? '')}</div>}
+      <div className="title">{hasChildren && <i className={`${options.icons.theme} ${options.icons.parentNode} parentNodeSymbol`} />}<span>{String(data[options.nodeTitle] ?? '')}</span></div>
+      {options.nodeContent !== undefined && <div className="content"><span>{String(data[options.nodeContent] ?? '')}</span></div>}
     </>}
+    <span className="node-surface" aria-hidden="true" />
+    {!!vertex?.children.size && <button className="graph-toggle" type="button" onClick={() =>
+      model[vertex.collapsed ? 'showChildren' : 'hideChildren'](element.current)} />}
     {compact && !Array.isArray(data.children[0]) && data.children.map(child => <Fragment key={model.keys.get(child)}>
       <Card data={child} model={model} nested={nested + 1} /><Children data={child} model={model} />
     </Fragment>)}
@@ -84,14 +104,29 @@ function Surface({ model }) {
   useLayoutEffect(() => model.mount(chart.current), [model]);
   const { options, datasource } = model;
   return <>
-    <div ref={chart} className={classes('orgchart', options.chartClass, options.direction !== 't2b' && options.direction)}
+    <div ref={chart} className={classes('orgchart', options.chartClass, model.graph && 'graph-chart', options.direction !== 't2b' && options.direction)}
       onClick={event => {
         if (event.target.closest('.node')) return;
         chart.current.querySelector('.node.focused')?.classList.remove('focused');
         if (chart.current.contains(document.activeElement)) document.activeElement.blur();
       }}>
-      <ul className={classes('nodes', options.visibleLevel === 0 && 'hidden')}><Groups model={model} groups={Array.isArray(datasource) ? datasource : [[datasource]]} /></ul>
+      {model.graph ? <Graph model={model} /> :
+        <ul className={classes('nodes', options.visibleLevel === 0 && 'hidden')}><Groups model={model} groups={Array.isArray(datasource) ? datasource : [[datasource]]} /></ul>}
     </div>
+  </>;
+}
+
+function Graph({ model }) {
+  const kinds = new Set(model.graph.data.edges.map(edge => edge.kind).filter(kind => kind !== undefined));
+  return <>
+    <div className="graph-stage">
+      <svg className="graph-lines" aria-hidden="true" />
+      {model.graph.order.map(v => <Card key={v.data[model.options.nodeId]} data={v.data} model={model} vertex={v} />)}
+    </div>
+    {!!kinds.size && <ul className="graph-legend">{[...kinds].map(kind => {
+      const style = Object.hasOwn(model.options.edgeTypes ?? {}, kind) ? model.options.edgeTypes[kind] : null;
+      return <li key={kind}><span aria-hidden="true" style={{ borderTopStyle: style?.lineStyle ?? 'solid' }} />{style?.label ?? kind}</li>;
+    })}</ul>}
   </>;
 }
 

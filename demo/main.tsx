@@ -19,8 +19,9 @@ function App() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [copied, setCopied] = useState('');
+  const [theme, setTheme] = useState('green');
   useEffect(() => {
-    const navigate = () => { setInfo(route()); setMobile(false); setCopied(''); window.scrollTo(0, 0); };
+    const navigate = () => { setInfo(route()); setTheme('green'); setMobile(false); setCopied(''); window.scrollTo(0, 0); };
     const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobile(false); };
     window.addEventListener('hashchange', navigate); window.addEventListener('popstate', navigate); window.addEventListener('keydown', escape);
     return () => { window.removeEventListener('hashchange', navigate); window.removeEventListener('popstate', navigate); window.removeEventListener('keydown', escape); };
@@ -33,11 +34,14 @@ function App() {
     groups.get(d.category)!.push(d);
   }
   const base = import.meta.env.BASE_URL;
-  return <div className={'workbench' + (collapsed ? ' sidebar-collapsed' : '')}>
+  return <div data-oc-theme={theme} className={'workbench' + (collapsed ? ' sidebar-collapsed' : '')}>
     <header className="app-header">
       <button className="icon-button desktop-menu" title={collapsed ? 'Expand demos' : 'Collapse demos'} aria-label={collapsed ? 'Expand demos' : 'Collapse demos'} aria-controls="demo-sidebar" aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>{collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}</button>
       <button className="icon-button mobile-menu" title="Demos" aria-label="Demos" aria-controls="demo-sidebar" aria-expanded={mobile} onClick={() => setMobile(!mobile)}><Menu size={20} /></button>
       <img src={`${base}logo.png`} alt="" width={30} height={30} /><h1>React OrgChart</h1><span className="version">React 19</span>
+      <label className="theme-picker">Theme <select value={theme} onChange={e => setTheme(e.target.value)}>
+        {['green', 'red', 'blue'].map(color => <option key={color}>{color}</option>)}</select></label>
+      <a className="docs-link" href={`${base}docs/index.html`}>Docs</a>
       <a className="repository" href="https://github.com/dabeng/react-orgchart">GitHub</a>
     </header>
     <aside id="demo-sidebar" className={'sidebar' + (mobile ? ' open' : '')}>

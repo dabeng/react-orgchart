@@ -1,11 +1,6 @@
-import { OrgChart } from '../../../src/library';
-import { Workbench, useDemo } from '../../Workbench';
-import data from './data.json';
-import { options } from './Example';
+import Example from './Example';
+import { GalleryChart } from '../../GalleryChart';
 
 export default function Demo() {
-  const demo = useDemo(data, options);
-  return <Workbench demo={demo}>
-    <OrgChart {...demo.chartProps} />
-  </Workbench>;
+  return <Example Chart={GalleryChart} />;
 }

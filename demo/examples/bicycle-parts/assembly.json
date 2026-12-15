@@ -1,0 +1,52 @@
+{
+  "id": "bike",
+  "name": "Bicycle",
+  "qty": 1,
+  "children": [
+    {
+      "id": "brakes",
+      "name": "Brake set",
+      "qty": 1,
+      "children": [
+        {
+          "id": "caliper",
+          "name": "Brake caliper",
+          "qty": 2,
+          "children": [
+            {
+              "id": "brake-bolt",
+              "sku": "M5",
+              "name": "M5 bolt",
+              "qty": 2
+            },
+            {
+              "id": "pads",
+              "sku": "PAD",
+              "name": "Brake pad pair",
+              "qty": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cage",
+      "name": "Bottle cage",
+      "qty": 1,
+      "children": [
+        {
+          "id": "cage-bolt",
+          "sku": "M5",
+          "name": "M5 bolt",
+          "qty": 2
+        },
+        {
+          "id": "washer",
+          "sku": "W5",
+          "name": "Washer",
+          "qty": 2
+        }
+      ]
+    }
+  ]
+}

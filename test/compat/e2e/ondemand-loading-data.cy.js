@@ -24,8 +24,9 @@ describe('Load data on demand', () => {
 
   it('shows an HTTP error and lets the user retry a failed request', () => {
     cy.get('#n2 .load-button').should('be.enabled');
-    cy.intercept({ method: 'GET', pathname: '**/descendants-n2.json', times: 1 }, { statusCode: 503 });
+    cy.intercept({ method: 'GET', pathname: '**/descendants-n2*.json', times: 1 }, { statusCode: 503 }).as('failedBranch');
     cy.get('#n2').contains('button', 'Load children').click();
+    cy.wait('@failedBranch');
     cy.get('[role=alert]').should('contain.text', '503');
     cy.get('#n2').contains('button', 'Load children').click();
     cy.get('#n4').should('have.attr', 'data-parent', 'n2');

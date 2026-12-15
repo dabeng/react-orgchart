@@ -1,0 +1,28 @@
+[
+  {
+    "manager": "Board",
+    "team": "Product",
+    "start": "2025-01-01"
+  },
+  {
+    "manager": "Board",
+    "team": "Design",
+    "start": "2025-01-01"
+  },
+  {
+    "manager": "Product",
+    "team": "Studio",
+    "start": "2025-01-01",
+    "end": "2025-07-01"
+  },
+  {
+    "manager": "Design",
+    "team": "Studio",
+    "start": "2025-04-01"
+  },
+  {
+    "manager": "Studio",
+    "team": "Research",
+    "start": "2025-01-01"
+  }
+]

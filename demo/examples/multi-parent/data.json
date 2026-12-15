@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "id": "ceo",
+      "name": "CEO"
+    },
+    {
+      "id": "sponsor",
+      "name": "Sponsor"
+    },
+    {
+      "id": "cfo",
+      "name": "Finance director"
+    },
+    {
+      "id": "finance",
+      "name": "Finance lead"
+    },
+    {
+      "id": "vp",
+      "name": "Operations VP"
+    },
+    {
+      "id": "region",
+      "name": "Regional manager"
+    },
+    {
+      "id": "ops",
+      "name": "Operations lead"
+    },
+    {
+      "id": "assistant",
+      "name": "Shared assistant"
+    },
+    {
+      "id": "specialist",
+      "name": "Specialist"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ceo",
+      "to": "sponsor"
+    },
+    {
+      "from": "ceo",
+      "to": "cfo"
+    },
+    {
+      "from": "ceo",
+      "to": "vp"
+    },
+    {
+      "from": "cfo",
+      "to": "finance"
+    },
+    {
+      "from": "vp",
+      "to": "region"
+    },
+    {
+      "from": "region",
+      "to": "ops"
+    },
+    {
+      "from": "sponsor",
+      "to": "assistant"
+    },
+    {
+      "from": "finance",
+      "to": "assistant"
+    },
+    {
+      "from": "ops",
+      "to": "assistant"
+    },
+    {
+      "from": "assistant",
+      "to": "specialist"
+    },
+    {
+      "from": "finance",
+      "to": "specialist"
+    }
+  ]
+}

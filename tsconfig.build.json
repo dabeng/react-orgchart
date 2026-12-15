@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "declaration": true, "emitDeclarationOnly": true, "rootDir": "src/library", "outDir": "dist" },
-  "include": ["src/library/**/*.ts", "src/library/**/*.tsx"]
+  "include": ["src/library/index.tsx"]
 }

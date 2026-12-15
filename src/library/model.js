@@ -1,7 +1,8 @@
 import { flushSync } from 'react-dom';
 import { fromRows } from './flat.ts';
+import { makeGraph, requireTree, renderGraph } from './graph.ts';
 import { minimapMethods, viewportMethods, datasourceMethods, visibilityMethods, dragDropMethods, exportMethods,
-  getState, setState, mergeChartOptions, findDataLocation, cloneDatasource, prepareNodeData, createTriggeredEvent } from './browser.js';
+  getState, setState, mergeChartOptions, findDataLocation, cloneDatasource, prepareNodeData, createTriggeredEvent, dropIntent } from './browser.js';
 
 const defaults = {
   nodeId: 'id', nodeTitle: 'name', direction: 't2b', visibleLevel: 999, zoomoutLimit: 0.5, zoominLimit: 7,
@@ -34,6 +35,7 @@ export class ChartModel {
   chartContainer = null;
   nodeIndex = new WeakMap();
   keys = new WeakMap();
+  cardUpdates = new WeakMap();
   nextKey = 0;
   generation = 0;
   active = true;
@@ -44,12 +46,15 @@ export class ChartModel {
 
   constructor(options) {
     this.options = mergeChartOptions(defaults, options);
-    this.datasource = normalize(options.data, this.options.nodeId);
+    this.graph = makeGraph(options.data, this.options);
+    this.datasource = this.graph?.data ?? normalize(options.data, this.options.nodeId);
     this.prepare();
   }
 
   prepare() {
     const options = this.options;
+    options.data = this.datasource;
+    if (this.graph) return;
     prepareNodeData(this.datasource, true);
     const visit = (node, parent, level) => {
       node.level = level;
@@ -63,7 +68,6 @@ export class ChartModel {
       node.children?.flat().forEach(child => visit(child, node, level + 1));
     };
     [this.datasource].flat(2).forEach(root => visit(root, null, 1));
-    options.data = this.datasource;
     if (this.chart) setState(this.chart, 'datasource', this.datasource);
   }
 
@@ -89,9 +93,16 @@ export class ChartModel {
   configure(overrides = {}, rebuild = false, sync = true) {
     overrides = Object.fromEntries(Object.entries(overrides).map(([key, value]) => [key, value === undefined ? defaults[key] : value]));
     const options = mergeChartOptions(defaults, this.options, overrides);
-    if ('data' in overrides) this.datasource = normalize(overrides.data, options.nodeId);
+    const reset = rebuild || Object.keys(overrides).some(key => !liveOptions.has(key));
+    if (reset) {
+      // Validate before replacing a live chart, including when changing a graph-only option.
+      const source = 'data' in overrides ? overrides.data : this.datasource;
+      const graph = makeGraph(source, options);
+      this.datasource = graph?.data ?? ('data' in overrides || this.graph ? normalize(source, options.nodeId) : source);
+      this.graph = graph;
+    }
     this.options = options;
-    if (rebuild || Object.keys(overrides).some(key => !liveOptions.has(key))) {
+    if (reset) {
       this.generation++;
       this.active = true;
       this.prepare();
@@ -106,9 +117,35 @@ export class ChartModel {
   }
   init(options) { return this.configure(options, true); }
   setOptions(name, value) { return this.configure(typeof name === 'string' ? { [name]: value } : name); }
-  destroy() { this.active = false; this.publish(); return this; }
+  destroy() {
+    this.active = false;
+    this.graph = undefined;
+    this.publish();
+    return this;
+  }
   source(node) { return node && this.chart?.contains(node) ? getState(node, 'sourceData') : null; }
+  updateNode(id, patch) {
+    if (Object.prototype.toString.call(patch) !== '[object Object]') throw new TypeError('updateNode requires a patch object');
+    if (!(typeof id === 'string' && id.length) && !Number.isFinite(id)) throw new TypeError('Invalid node ID');
+    if (!this.chart) return null;
+    const reserved = [this.options.nodeId, 'id', 'children', 'parent_id', 'parentId', 'family_id', 'level', 'relationship',
+      'className', 'collapsed', 'compact', 'hybrid', 'vertical', 'associatedCompact', 'outsider', '__proto__', 'constructor', 'prototype'];
+    const keys = Object.keys(patch);
+    for (const key of keys) if (reserved.includes(key)) throw new TypeError(`updateNode cannot change "${key}"`);
+    const matches = el => el?.id === String(id) && this.chart.contains(el) && this.nodeIndex.get(this.source(el)) === el;
+    let node = this.chart.ownerDocument.getElementById(String(id));
+    if (!matches(node)) node = Array.from(this.chart.querySelectorAll('.node[id]')).find(matches);
+    if (!node || !keys.length) return node ?? null;
+    const data = this.source(node);
+    Object.assign(data, patch);
+    flushSync(() => this.cardUpdates.get(data)?.());
+    this.graph?.refresh?.();
+    this.scheduleMinimapUpdate(true);
+    node.dispatchEvent(createTriggeredEvent('update.orgchart', { node, data }));
+    return node;
+  }
   addChildren(node, children) {
+    requireTree(this);
     const parent = this.source(node);
     if (!parent) return;
     append(parent, cloneDatasource(children), Array.isArray(this.datasource) || Array.isArray(parent.children?.[0]));
@@ -116,6 +153,7 @@ export class ChartModel {
   }
   addDescendants(children, node) { this.addChildren(node, children); }
   addParent(node, data) {
+    requireTree(this);
     const current = this.source(node);
     if (!current) return;
     const parent = { ...data, children: Array.isArray(this.datasource) ? [[current]] : [current] };
@@ -123,8 +161,22 @@ export class ChartModel {
     if (location.list) location.list[location.index] = parent; else this.datasource = parent;
     this.edit();
   }
-  addSiblings(node, data) {
+  addSiblings(node, data, position) {
+    requireTree(this);
     const current = this.source(node);
+    if (position !== undefined) {
+      if (!['before', 'after'].includes(position) || !Array.isArray(data)) throw new TypeError('Expected sibling nodes and a before/after position');
+      const loc = current && findDataLocation(this.datasource, current);
+      if (!loc?.list || this.nodeIndex.get(current) !== node) throw new RangeError('Positioned insertion requires a sibling list in this chart');
+      if (!loc.outerList && data.some(Array.isArray)) throw new TypeError('Expected an array of sibling nodes');
+      if (!data.length) return;
+      const records = cloneDatasource(data);
+      const peers = loc.outerList ?? loc.list;
+      peers.splice((loc.outerList ? loc.outerIndex : loc.index) + Number(position === 'after'), 0,
+        ...(loc.outerList ? records.map(record => Array.isArray(record) ? record : [record]) : records));
+      this.edit();
+      return;
+    }
     if (!current) return;
     const parent = this.getParent(node);
     if (parent) {
@@ -149,6 +201,7 @@ export class ChartModel {
     this.edit();
   }
   addAncestors(data, parentId) {
+    requireTree(this);
     const ancestors = cloneDatasource(data);
     const find = node => String(node[this.options.nodeId]) === String(parentId) ? node : node.children?.flat().map(find).find(Boolean);
     const target = find(ancestors);
@@ -158,6 +211,7 @@ export class ChartModel {
     this.edit();
   }
   removeNodes(node) {
+    requireTree(this);
     const current = this.source(node);
     if (!current) return;
     const location = findDataLocation(this.datasource, current);
@@ -171,6 +225,7 @@ export class ChartModel {
     this.edit();
   }
   moveNode(node, newParent) {
+    requireTree(this);
     const current = this.source(node);
     const target = this.source(newParent);
     const location = current && findDataLocation(this.datasource, current);
@@ -184,6 +239,12 @@ export class ChartModel {
   }
   expandToDepth(depth) {
     if (!Number.isInteger(depth) || depth < 0) throw new RangeError('Depth must be a nonnegative integer');
+    if (this.graph) {
+      this.options.visibleLevel = depth;
+      for (const vertex of this.graph.order) vertex.collapsed = vertex.rank + 1 >= depth;
+      this.graph.refresh?.();
+      return;
+    }
     const level = depth;
     const expand = data => {
       if (Array.isArray(data)) return data.forEach(expand);
@@ -195,7 +256,9 @@ export class ChartModel {
       node.classList.toggle('looseMode', this.source(node).level < level);
     }
   }
-  dropHandler({ dropZone, originalEvent }) {
+  dropHandler(eventData) {
+    const { dropZone } = eventData;
+    const originalEvent = eventData.originalEvent ?? eventData;
     const draggedNode = getState(this.chart, 'dragged');
     const current = this.source(draggedNode);
     if (!current) { this.chart.dispatchEvent(createTriggeredEvent('otherdropped.orgchart', { draggedItem: draggedNode, dropZone })); return; }
@@ -203,10 +266,27 @@ export class ChartModel {
     const target = this.source(dropZone);
     const location = findDataLocation(this.datasource, current);
     if (!target || !location?.list || findDataLocation(current, target)) return;
-    const event = createTriggeredEvent('nodedrop.orgchart', { draggedNode, dragZone: this.getParent(draggedNode), dropZone });
+    const intent = this.options.sortableSiblings && dropIntent(this, dropZone, originalEvent ?? {});
+    if (this.options.sortableSiblings && !intent) return;
+    const position = intent?.position;
+    const event = createTriggeredEvent('nodedrop.orgchart', { draggedNode, dragZone: this.getParent(draggedNode), dropZone, ...(position && { position }) });
     event.delegateTarget = this.chart;
     if (!this.chart.dispatchEvent(event)) return;
-    originalEvent?.preventDefault();
+    originalEvent.preventDefault?.();
+    if (intent) this.dragendHandler();
+    if (position) {
+      const to = findDataLocation(this.datasource, target);
+      const peers = location.outerList ?? location.list;
+      if (peers !== (to?.outerList ?? to?.list)) return;
+      const i = location.outerList ? location.outerIndex : location.index;
+      const j = (to.outerList ? to.outerIndex : to.index) + Number(position === 'after');
+      const dest = j - Number(i < j);
+      if (i !== dest) {
+        peers.splice(dest, 0, peers.splice(i, 1)[0]);
+        this.edit();
+      }
+      return;
+    }
     detach(location);
     append(target, [current], Array.isArray(this.datasource));
     this.edit();
@@ -221,12 +301,24 @@ export class ChartModel {
     setState(chart, 'options', this.options);
     setState(chart, 'datasource', this.datasource);
     setState(chart, 'dragDropBound', false);
-    this.bindNodeEvents(chart);
-    if (this.options.draggable) this.bindDragDrop(chart);
+    if (this.graph) renderGraph(this, chart, this.graph);
+    else {
+      this.bindNodeEvents(chart);
+      if (this.options.draggable || this.options.sortableSiblings) this.bindDragDrop(chart);
+    }
     if (this.options.pan) this.bindPan();
     if (this.options.zoom) this.bindZoom();
     if (this.options.minimap) this.attachMinimap();
     const { signal } = this.listeners;
+    // Theme changes affect SVG presentation attributes (used by image export) and minimap swatches.
+    const observer = new chart.ownerDocument.defaultView.MutationObserver(() => {
+      this.graph?.refresh?.();
+      this.scheduleMinimapUpdate(true);
+    });
+    for (let ancestor = chart.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      observer.observe(ancestor, { attributes: true, attributeFilter: ['data-oc-theme'] });
+    }
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
     queueMicrotask(() => {
       if (signal.aborted) return;
       this.options.initCompleted?.(chart);

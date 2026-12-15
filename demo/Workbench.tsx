@@ -26,8 +26,8 @@ function Toolbar({ demo: d, actions }: { demo: DemoState; actions?: ReactNode })
   return <>
     <div className="toolbar" role="group" aria-label="Chart toolbar">
       <div className="direction-control" role="group" aria-label="Direction">{directions.map(([direction, Icon, label]) =>
-        <Tool key={direction} label={label} active={(d.options.direction ?? 't2b') === direction} onClick={() => d.setOverrides(o => ({ ...o, direction }))}><Icon size={17} /></Tool>)}</div>
-      <select aria-label="Layout" value={layout} onChange={event => {
+        <Tool key={direction} label={label} disabled={!!d.graph} active={(d.options.direction ?? 't2b') === direction} onClick={() => d.setOverrides(o => ({ ...o, direction }))}><Icon size={17} /></Tool>)}</div>
+      <select aria-label="Layout" disabled={!!d.graph} value={layout} onChange={event => {
         const mode = event.target.value;
         d.setOverrides(o => ({ ...o, verticalLevel: mode === 'vertical' ? d.options.verticalLevel || 2 : undefined, compact: mode === 'compact' }));
       }}><option value="horizontal">Hierarchy</option><option value="vertical">Vertical</option><option value="compact">Compact</option></select>
@@ -47,13 +47,13 @@ function Toolbar({ demo: d, actions }: { demo: DemoState; actions?: ReactNode })
     </div>
     <div className="settings-row">{actions}
       {([['pan', 'Pan'], ['zoom', 'Zoom'], ['minimap', 'Minimap'], ['draggable', 'Drag and drop']] as const).map(([field, label]) =>
-        <label key={field}><input type="checkbox" checked={!!d.options[field]} onChange={e => {
+        <label key={field}><input type="checkbox" disabled={!!d.graph && field === 'draggable'} checked={!!d.options[field]} onChange={e => {
           const checked = e.target.checked; d.setOverrides(o => ({ ...o, [field]: checked }));
         }} />{label}</label>)}
       <label className="depth-control">Depth<input type="number" aria-label="Expansion depth" min={0} max={999}
         value={depthInput} onChange={e => setDepth(e.target.value)} /></label>
       <Tool label="Apply depth" disabled={!depthInput || !Number.isInteger(depth) || depth < 0 || depth > 999} onClick={() => api?.expandToDepth(depth)}><Check size={15} /></Tool>
-      <label className="filter-field"><Search size={14} /><input type="search" aria-label="Filter nodes" placeholder="Filter nodes" value={d.filter} onChange={e => d.setFilter(e.target.value)} /></label>
+      {!d.graph && <label className="filter-field"><Search size={14} /><input type="search" aria-label="Filter nodes" placeholder="Filter nodes" value={d.filter} onChange={e => d.setFilter(e.target.value)} /></label>}
       {d.filter && <Tool label="Clear filter" onClick={() => d.setFilter('')}><X size={14} /></Tool>}
       <Tool label="Reload data" onClick={reload}><RefreshCw size={16} /></Tool>
     </div>
@@ -114,11 +114,11 @@ function NodeEditor({ demo: d, batch }: { demo: DemoState; batch?: boolean }) {
 }
 
 function Inspector({ demo: d }: { demo: DemoState }) {
-  const value = d.tab === 'flat' ? d.rows : d.tab === 'path' ? d.path : d.tab === 'relations' ? d.relations : d.hierarchy;
+  const value = d.tab === 'flat' ? d.rows : d.tab === 'path' ? d.path : d.tab === 'relations' ? d.relations : d.graph ?? d.hierarchy;
   const json = useMemo(() => JSON.stringify(value, null, 2), [value]);
   return <section className="inspector" ref={d.inspector} aria-label="Data inspector">
-    <header><div className="inspector-tabs" role="tablist" aria-label="Data views">{Object.entries(tabs).map(([key, text]) =>
-      <button key={key} role="tab" id={`view-${key}`} aria-controls="data-output" aria-selected={key === d.tab} onClick={() => d.inspect(key as DataTab)}>{text}</button>)}</div></header>
+    <header><div className="inspector-tabs" role="tablist" aria-label="Data views">{Object.entries(tabs).filter(([key]) => !d.graph || !['flat','path'].includes(key)).map(([key, text]) =>
+      <button key={key} role="tab" id={`view-${key}`} aria-controls="data-output" aria-selected={key === d.tab} onClick={() => d.inspect(key as DataTab)}>{d.graph && key === 'hierarchy' ? 'Graph' : text}</button>)}</div></header>
     <div role="tabpanel" id="data-output" aria-labelledby={`view-${d.tab}`}>
       {d.tab === 'source' ? <><textarea aria-label="JSON datasource" spellCheck={false} value={d.editor} onChange={e => d.setEditor(e.target.value)} />
         <button className="command-button apply-source" onClick={d.apply}>Apply JSON</button></> : <pre tabIndex={0}>{json}</pre>}
@@ -147,7 +147,7 @@ export function Workbench({ demo, children, actions, afterChart, batchEditing, o
       {children}
     </div>
     {afterChart}
-    <NodeEditor demo={demo} batch={batchEditing} />
+    {!demo.graph && <NodeEditor demo={demo} batch={batchEditing} />}
     <Inspector demo={demo} />
   </div>;
 }

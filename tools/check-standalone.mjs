@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { cp, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { build, preview } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -23,8 +24,25 @@ try {
   const pkg = JSON.parse(await readFile(join(repo, 'package.json'), 'utf8'));
   const lib = join(root, 'node_modules', ...pkg.name.split('/'));
   await mkdir(lib, { recursive: true });
-  await cp(join(repo, 'dist'), join(lib, 'dist'), { recursive: true });
-  await writeFile(join(lib, 'package.json'), JSON.stringify({ name: pkg.name, type: pkg.type, exports: pkg.exports }));
+  const [pack] = JSON.parse(execFileSync(process.execPath, [process.env.npm_execpath, 'pack', '--ignore-scripts',
+    '--json', '--pack-destination', root], { cwd: repo, encoding: 'utf8' }));
+  const contents = pack.files.map(file => file.path);
+  for (const path of ['dist/index.js', 'dist/index.d.ts', 'dist/style.css', 'README.zh-cn.md', 'README.zh-tw.md']) {
+    assert.ok(contents.includes(path), `Missing from tarball: ${path}`);
+  }
+  execFileSync('tar', ['-xf', join(root, pack.filename), '--strip-components', '1', '-C', lib]);
+  // NodeNext must resolve the declarations without Vite aliases or skipLibCheck.
+  await writeFile(join(root, 'consumer.mts'), `
+    import { OrgChart, type ChartHandle, type GraphData } from '@dabeng/react-orgchart';
+    const data: GraphData = { nodes: [{ id: 1 }, { id: 2 }], edges: [{ from: 1, to: 2, kind: 'reports' }] };
+    const props: Parameters<typeof OrgChart>[0] = { data, dataFormat: 'graph', edgeTypes: { reports: { lineStyle: 'dashed' } } };
+    declare const chart: ChartHandle;
+    chart.getEdges({ to: 2 }); chart.updateNode(1, { name: 'Lead' });
+    // @ts-expect-error Identity and topology cannot be patched.
+    chart.updateNode(1, { children: [] });
+  `);
+  execFileSync(process.execPath, [join(repo, 'node_modules', 'typescript', 'bin', 'tsc'), '--ignoreConfig', '--noEmit',
+    '--strict', '--module', 'nodenext', '--target', 'es2022', 'consumer.mts'], { cwd: root, stdio: 'inherit' });
   await cp(join(repo, 'public', 'demo'), join(root, 'public', 'demo'), {
     recursive: true, filter: path => !path.endsWith('.html'),
   });
@@ -73,7 +91,7 @@ try {
     }
     assert.deepEqual(errors, [], id);
   }
-  console.log(`${ids.length} standalone React examples mounted from the displayed files.`);
+  console.log(`${pack.filename}: ${contents.length} files; NodeNext consumer typechecked; ${ids.length} standalone React examples mounted from the displayed files.`);
 } finally {
   await browser?.close();
   await server?.close();

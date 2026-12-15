@@ -34,6 +34,10 @@
 .settings-row button[aria-pressed=true] { border-color: var(--react-blue); background: var(--active-bg); }
 .metrics { flex-shrink: 0; }
 .app-header .icon-button { font-size: 18px; }
+.app-header .theme-picker { margin-left: auto; white-space: nowrap; font-size: 12px; }
+.app-header .repository { margin-left: 0; }
+.app-header .docs-link { font-size: 12px; color: var(--muted); text-decoration: none; }
+@media (max-width: 500px) { .app-header :is(.version, .repository) { display: none; } }
 .permalink { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: flex-end; }
 * { box-sizing: border-box; letter-spacing: 0; }
 body { margin: 0; } button, input, select, textarea { font: inherit; } button { cursor: pointer; } button:disabled { cursor: default; opacity: .4; } a { color: var(--accent); } input, select { min-width: 0; border: 1px solid var(--border); border-radius: 4px; background: white; color: var(--text); padding: 7px 9px; font-size: 12px; } input:focus, textarea:focus, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--react-blue); outline-offset: 2px; }
