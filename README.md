@@ -1,4 +1,4 @@
-![React OrgChart](./cover.jpg)
+![React OrgChart](./cover.png)
 
 # React OrgChart [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/@dabeng/react-orgchart)](https://www.npmjs.com/package/@dabeng/react-orgchart)
 
@@ -17,6 +17,6 @@ OrgChart 9.0.0 for React 19.
 - Return JSX from `nodeTemplate` to render custom cards.
 - Save tree data or the complete reporting graph with `getGraph()`. Export the visible chart as PNG or PDF.
 
-## [Online API docs](https://dabeng.github.io/react-orgchart/docs/) · [Documentation](./docs/README.md)
+## [Docs](https://dabeng.github.io/react-orgchart/docs/)
 
 ## [Demos](https://dabeng.github.io/react-orgchart/)

@@ -1,4 +1,4 @@
-![React OrgChart](../cover.jpg)
+![React OrgChart](../cover.png)
 
 # React OrgChart [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](../LICENSE) [![npm version](https://img.shields.io/npm/v/@dabeng/react-orgchart)](https://www.npmjs.com/package/@dabeng/react-orgchart)
 

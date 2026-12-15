@@ -1,4 +1,4 @@
-![React OrgChart](./cover.jpg)
+![React OrgChart](./cover.png)
 
 # React OrgChart [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/@dabeng/react-orgchart)](https://www.npmjs.com/package/@dabeng/react-orgchart)
 
@@ -17,6 +17,6 @@
 - 用 `nodeTemplate` 返回 JSX，定制卡片内容。
 - 保存树形数据，或用 `getGraph()` 取得含折叠关系的完整图数据；当前可见的图表可导出为 PNG 或 PDF。
 
-## [在线 API 文档](https://dabeng.github.io/react-orgchart/docs/zh-cn/) · [完整文档](./docs/README.zh-cn.md)
+## [在线文档](https://dabeng.github.io/react-orgchart/docs/zh-cn/)
 
 ## [在线示例](https://dabeng.github.io/react-orgchart/)

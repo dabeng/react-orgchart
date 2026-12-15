@@ -7,7 +7,7 @@
   "author": "dabeng <dabeng413@gmail.com>",
   "repository": { "type": "git", "url": "git+https://github.com/dabeng/react-orgchart.git" },
   "engines": { "node": ">=24" },
-  "files": ["dist", "cover.jpg", "README.md", "README.zh-cn.md", "README.zh-tw.md", "docs/README*.md", "LICENSE", "src/LICENSE"],
+  "files": ["dist", "cover.png", "README.md", "README.zh-cn.md", "README.zh-tw.md", "docs/README*.md", "LICENSE", "src/LICENSE"],
   "publishConfig": { "access": "public" },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
